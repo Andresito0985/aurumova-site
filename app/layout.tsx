@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
+import SiteChrome from "@/components/layout/SiteChrome";
 import Footer from "@/components/layout/Footer";
 import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
 import StickyMobileCTA from "@/components/layout/StickyMobileCTA";
@@ -83,11 +84,15 @@ export default function RootLayout({
           </main>
         ) : (
           <>
-            <Header />
+            <SiteChrome>
+              <Header />
+            </SiteChrome>
             <main className="flex-1">{children}</main>
-            <Footer />
-            <WhatsAppFloat />
-            <StickyMobileCTA />
+            <SiteChrome>
+              <Footer />
+              <WhatsAppFloat />
+              <StickyMobileCTA />
+            </SiteChrome>
           </>
         )}
       </body>
