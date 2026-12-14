@@ -2,16 +2,19 @@ import Link from "next/link";
 import { ArrowRight, Check, MessageCircle, ShieldCheck } from "lucide-react";
 import { siteConfig, whatsappLink } from "@/content/site";
 import EditorialMediaSlot from "@/components/media/EditorialMediaSlot";
+import { hasApprovedMedia } from "@/content/media";
 
 const HERO_WHATSAPP_MESSAGE =
   "Hola, quiero coordinar una evaluación en Aurum Nova Wellness Clinic.";
 
 export default function HomeHeroPremium() {
+  const hasPhoto = hasApprovedMedia("home-hero");
+
   return (
     <section id="inicio" className="relative overflow-hidden bg-[#F8F7F3] px-4 pb-14 pt-28 sm:px-6 lg:px-8 lg:pb-20 lg:pt-32">
       <div className="aurum-tech-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-40 top-12 h-[34rem] w-[34rem] rounded-full bg-[#8FA493]/15 blur-3xl" aria-hidden="true" />
-      <div className="container-max relative grid items-center gap-12 lg:grid-cols-[1.03fr_0.97fr] lg:gap-16">
+      <div className={`container-max relative grid items-center gap-12 lg:gap-16 ${hasPhoto ? "lg:grid-cols-[1.03fr_0.97fr]" : ""}`}>
         <div className="max-w-3xl">
           <p className="aurum-eyebrow mb-6">
             {siteConfig.tagline}
@@ -45,6 +48,7 @@ export default function HomeHeroPremium() {
           </div>
         </div>
 
+        {hasPhoto && (
         <div className="relative mx-auto w-full max-w-[36rem] lg:mr-0">
           <div className="absolute -inset-3 rounded-[2.25rem] border border-[#B99B55]/20" aria-hidden="true" />
           <EditorialMediaSlot
@@ -59,6 +63,7 @@ export default function HomeHeroPremium() {
             <div className="flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#354438] text-white"><ShieldCheck className="h-4 w-4" /></span><div><p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7A766E]">Continuidad</p><p className="mt-1 text-sm font-semibold text-[#151714]">Seguimiento organizado</p></div></div>
           </div>
         </div>
+        )}
       </div>
     </section>
   );

@@ -3,6 +3,7 @@ import { ChevronLeft, MessageCircle } from "lucide-react";
 import { whatsappLink } from "@/content/site";
 import ProductHeroBlock from "@/components/visual/ProductHeroBlock";
 import EditorialMediaSlot from "@/components/media/EditorialMediaSlot";
+import { hasApprovedMedia } from "@/content/media";
 
 const CTA_WHATSAPP_MESSAGE =
   "Hola, quiero coordinar una evaluación para el Programa de Optimización Metabólica de Aurum Nova.";
@@ -37,9 +38,11 @@ export default function MetabolicHero() {
         </Link>
       }
       visual={
-        <EditorialMediaSlot
-          category="metabolic-hero"
-        />
+        hasApprovedMedia("metabolic-hero") ? (
+          <EditorialMediaSlot
+            category="metabolic-hero"
+          />
+        ) : undefined
       }
     />
   );

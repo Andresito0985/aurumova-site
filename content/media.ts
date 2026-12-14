@@ -330,4 +330,11 @@ export function getWebsiteMediaSlot(id: string): WebsiteMediaSlot | undefined {
   return websiteMediaSlots[id as WebsiteMediaSlotId];
 }
 
+/** True once a slot has an approved official photo. Layouts use it to drop
+ *  their photo column instead of showing an empty frame. */
+export function hasApprovedMedia(id: string): boolean {
+  const slot = getWebsiteMediaSlot(id);
+  return slot?.status === "approved" && Boolean(slot.src);
+}
+
 export const websiteMediaSlotList = Object.values(websiteMediaSlots);

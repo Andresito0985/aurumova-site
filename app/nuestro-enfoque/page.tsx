@@ -4,6 +4,7 @@ import CTABanner from "@/components/ui/CTABanner";
 import MedicalDisclaimer from "@/components/ui/MedicalDisclaimer";
 import PageHero from "@/components/sections/PageHero";
 import EditorialMediaSlot from "@/components/media/EditorialMediaSlot";
+import { hasApprovedMedia } from "@/content/media";
 import ProcessSteps from "@/components/sections/ProcessSteps";
 import SectionHeading from "@/components/sections/SectionHeading";
 import { defaultShareImages } from "@/lib/seo";
@@ -127,11 +128,11 @@ export default function NuestroEnfoquePage() {
       </section>
 
       <section className="section-padding bg-[#F7F5F0]">
-        <div className="container-max grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+        <div className={`container-max grid items-center gap-8 ${hasApprovedMedia("enfoque-institucional") ? "lg:grid-cols-[0.95fr_1.05fr]" : ""}`}>
           <EditorialMediaSlot
             category="enfoque-institucional"
           />
-          <div>
+          <div className={hasApprovedMedia("enfoque-institucional") ? undefined : "max-w-3xl"}>
             <SectionHeading
               eyebrow="Método Aurum Nova"
               title="Evaluamos. Personalizamos. Acompañamos. Medimos."

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Award, HeartPulse, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/content/site";
 import EditorialMediaSlot from "@/components/media/EditorialMediaSlot";
+import { hasApprovedMedia } from "@/content/media";
 import CredentialsCard from "@/components/sections/CredentialsCard";
 
 export default function TeamSection() {
@@ -22,14 +23,16 @@ export default function TeamSection() {
         </div>
 
         <div className="grid gap-5 lg:grid-cols-2">
-          {siteConfig.teamMembers.map((member, index) => (
-            <div key={member.name} className="aurum-card-hover aurum-surface grid gap-4 rounded-3xl p-4 sm:grid-cols-[0.82fr_1.18fr]">
-              <EditorialMediaSlot
-                category={index === 0 ? "team-andres" : "team-jenisha"}
-              />
-              <CredentialsCard {...member} />
-            </div>
-          ))}
+          {siteConfig.teamMembers.map((member, index) => {
+            const photo = index === 0 ? "team-andres" : "team-jenisha";
+            const hasPhoto = hasApprovedMedia(photo);
+            return (
+              <div key={member.name} className={`aurum-card-hover aurum-surface grid gap-4 rounded-3xl p-4 ${hasPhoto ? "sm:grid-cols-[0.82fr_1.18fr]" : ""}`}>
+                <EditorialMediaSlot category={photo} />
+                <CredentialsCard {...member} />
+              </div>
+            );
+          })}
         </div>
 
         <div className="mt-5 grid gap-4 lg:grid-cols-3">

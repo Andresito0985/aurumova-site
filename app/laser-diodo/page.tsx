@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, MessageCircle, ShieldCheck } from "lucide-react";
 import CTABanner from "@/components/ui/CTABanner";
 import EditorialMediaSlot from "@/components/media/EditorialMediaSlot";
+import { hasApprovedMedia } from "@/content/media";
 import SectionHeading from "@/components/sections/SectionHeading";
 import ProcessSteps from "@/components/sections/ProcessSteps";
 import ServiceNavigator from "@/components/sections/ServiceNavigator";
@@ -184,11 +185,11 @@ export default function LaserDiodoPage() {
     <>
       <section className="relative overflow-hidden bg-[#F8F7F3] px-4 pb-20 pt-32 sm:px-6 lg:px-8 lg:pt-36">
         <div className="aurum-tech-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="container-max relative grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr]">
-          <div>
+        <div className={`container-max relative grid items-center gap-12 ${hasApprovedMedia("laser-hero") ? "lg:grid-cols-[1.02fr_0.98fr]" : ""}`}>
+          <div className={hasApprovedMedia("laser-hero") ? undefined : "max-w-3xl"}>
             <Link
               href="/servicios"
-              className="mb-6 inline-flex text-xs font-medium text-[#68645D] transition-colors hover:text-[#7A5A12]"
+              className="mb-6 flex w-fit text-xs font-medium text-[#68645D] transition-colors hover:text-[#7A5A12]"
             >
               Servicios / Láser Diodo
             </Link>
@@ -309,11 +310,11 @@ export default function LaserDiodoPage() {
       </section>
 
       <section className="section-padding bg-[#F7F5F0]">
-        <div className="container-max grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className={`container-max grid items-center gap-8 ${hasApprovedMedia("laser-secondary") ? "lg:grid-cols-[1.05fr_0.95fr]" : ""}`}>
           <EditorialMediaSlot
             category="laser-secondary"
           />
-          <div>
+          <div className={hasApprovedMedia("laser-secondary") ? undefined : "max-w-3xl"}>
             <SectionHeading
               eyebrow="Preparación y cuidado"
               title="Qué debe saber la persona antes y después."

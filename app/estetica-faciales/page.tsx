@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, MessageCircle, ShieldCheck } from "lucide-react";
 import EditorialMediaSlot from "@/components/media/EditorialMediaSlot";
+import { hasApprovedMedia } from "@/content/media";
 import ProcessSteps from "@/components/sections/ProcessSteps";
 import SectionHeading from "@/components/sections/SectionHeading";
 import ServiceNavigator from "@/components/sections/ServiceNavigator";
@@ -99,11 +100,11 @@ export default function EsteticaFacialesPage() {
     <>
       <section className="relative overflow-hidden bg-[#F8F7F3] px-4 pb-16 pt-28 sm:px-6 lg:px-8 lg:pt-32">
         <div className="aurum-tech-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="container-max relative grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr]">
-          <div>
+        <div className={`container-max relative grid items-center gap-12 ${hasApprovedMedia("facial-hero") ? "lg:grid-cols-[1.02fr_0.98fr]" : ""}`}>
+          <div className={hasApprovedMedia("facial-hero") ? undefined : "max-w-3xl"}>
             <Link
               href="/servicios"
-              className="mb-6 inline-flex text-xs font-medium text-[#68645D] transition-colors hover:text-[#7A5A12]"
+              className="mb-6 flex w-fit text-xs font-medium text-[#68645D] transition-colors hover:text-[#7A5A12]"
             >
               Servicios / Facial Profundo
             </Link>
@@ -172,11 +173,11 @@ export default function EsteticaFacialesPage() {
       </section>
 
       <section className="section-padding bg-white">
-        <div className="container-max grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+        <div className={`container-max grid items-center gap-8 ${hasApprovedMedia("facial-secondary") ? "lg:grid-cols-[0.95fr_1.05fr]" : ""}`}>
           <EditorialMediaSlot
             category="facial-secondary"
           />
-          <div>
+          <div className={hasApprovedMedia("facial-secondary") ? undefined : "max-w-3xl"}>
             <SectionHeading
               eyebrow="Qué esperar"
               title="Claridad antes, durante y después."
