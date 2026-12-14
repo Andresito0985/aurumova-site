@@ -12,6 +12,15 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local agent/tooling workspaces and generated design bundles.
+    ".agents/**",
+    ".claude/**",
+    ".design-sync/**",
+    ".ds-sync/**",
+    "ds-bundle/**",
+    "ds-bundle-tmp/**",
+    "**/* 2.ts",
+    "**/* 2.tsx",
   ]),
 ]);
 
