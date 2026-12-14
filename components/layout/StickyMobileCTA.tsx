@@ -55,7 +55,7 @@ export default function StickyMobileCTA() {
                 href={callLink()}
                 aria-label="Llamar a Aurum Nova"
                 data-tracking-source="sticky_mobile_call"
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1A1A1A] text-white transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1A1A] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1A1A1A] text-white transition-colors hover:bg-[#0E100D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1A1A] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
               >
                 <Phone className="h-4 w-4" />
               </a>

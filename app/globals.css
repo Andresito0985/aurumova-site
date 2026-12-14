@@ -237,13 +237,6 @@
   .gold-gradient {
     background: linear-gradient(135deg, #B99B55 0%, #D8C78D 50%, #8F7331 100%);
   }
-
-  .gold-text-gradient {
-    background: linear-gradient(135deg, #B99B55 0%, #D8C78D 60%, #8F7331 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
