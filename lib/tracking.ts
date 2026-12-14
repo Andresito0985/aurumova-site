@@ -1,8 +1,13 @@
-// Lightweight client-side tracking helper.
-// Safe to import from server components — calls no-op on the server
-// or when gtag/fbq are not present.
+// Privacy-safe client-side conversion tracking.
+// Never pass names, phone numbers, free text, health information, or WhatsApp
+// message contents to this module.
 
-type EventParams = Record<string, unknown>;
+import { track as trackVercelEvent } from "@vercel/analytics";
+
+type EventValue = string | number | boolean;
+type EventParams = Record<string, EventValue>;
+const EVENT_DEDUPE_WINDOW_MS = 250;
+const recentEvents = new Map<string, number>();
 
 declare global {
   interface Window {
@@ -14,7 +19,14 @@ declare global {
 
 export function trackEvent(eventName: string, params?: EventParams) {
   if (typeof window === "undefined") return;
+
+  const now = Date.now();
+  const previous = recentEvents.get(eventName);
+  if (previous && now - previous < EVENT_DEDUPE_WINDOW_MS) return;
+  recentEvents.set(eventName, now);
+
   try {
+    trackVercelEvent(eventName, params);
     if (typeof window.gtag === "function") {
       window.gtag("event", eventName, params);
     }
@@ -27,11 +39,36 @@ export function trackEvent(eventName: string, params?: EventParams) {
 }
 
 export function trackWhatsAppClick(source?: string) {
-  trackEvent("WhatsAppClicked", source ? { source } : undefined);
+  trackEvent("whatsapp_click", source ? { source } : undefined);
 }
 
-export function trackLeadSubmitted(formName?: string) {
-  trackEvent("LeadSubmitted", formName ? { form: formName } : undefined);
+export function trackFormStarted(form: string, source: string) {
+  trackEvent("lead_form_start", { form, source });
+}
+
+export function trackFormValidationError(
+  form: string,
+  source: string,
+  fields: string
+) {
+  trackEvent("lead_form_error", { form, source, fields });
+}
+
+export function trackLeadSubmitted(
+  form: string,
+  source = "unspecified",
+  service = "unspecified"
+) {
+  trackEvent("booking_redirect", { form, source, service });
+
+  try {
+    window.fbq?.("track", "Lead", {
+      content_name: service,
+      content_category: form,
+    });
+  } catch {
+    // Never let optional vendor tracking break the booking flow.
+  }
 }
 
 export function trackQuizStarted() {
@@ -43,11 +80,11 @@ export function trackQuizCompleted(result?: string) {
 }
 
 export function trackAppointmentClick(source?: string) {
-  trackEvent("AppointmentClicked", source ? { source } : undefined);
+  trackEvent("booking_start", source ? { source } : undefined);
 }
 
 export function trackServiceViewed(service: string) {
-  trackEvent("ServiceViewed", { service });
+  trackEvent("service_view", { service });
 }
 
 export function trackCalculatorUsed(name: string) {

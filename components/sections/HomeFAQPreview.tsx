@@ -4,29 +4,29 @@ import FAQSection from "@/components/sections/FAQSection";
 
 const homeFaqs = [
   {
-    question: "¿El quiz determina si soy candidato al programa?",
+    question: "¿Qué incluye la evaluación?",
     answer:
-      "No. El quiz es orientativo y educativo. La candidatura final al Programa Metabólico se confirma únicamente mediante evaluación clínica con el proveedor, considerando historial, medicamentos y objetivos.",
+      "Incluye orientación inicial, revisión de objetivos, preguntas de elegibilidad y recomendación del próximo paso según el servicio de interés. La evaluación profesional define si un protocolo es apropiado.",
   },
   {
-    question: "¿Qué incluye el Programa Metabólico Integral?",
+    question: "¿Todos los pacientes califican?",
     answer:
-      "Evaluación inicial, plan individualizado, seguimiento, apoyo nutricional, monitoreo de tolerancia y, si el proveedor lo considera clínicamente apropiado, opciones terapéuticas adicionales. El plan se ajusta según tu progreso.",
+      "No. Algunos servicios requieren revisar historial, medicamentos, sensibilidad de piel, zona de tratamiento u otros criterios antes de comenzar. Si algo no aplica, el equipo lo comunica con claridad.",
   },
   {
-    question: "¿Cuánto tarda en verse progreso?",
+    question: "¿Cómo coordino una cita?",
     answer:
-      "Los resultados pueden variar. En general, las primeras semanas se enfocan en adaptación y educación; los cambios más visibles tienden a aparecer con consistencia entre el segundo y tercer mes. El proveedor establece expectativas realistas en tu evaluación.",
+      "Puedes escribir por WhatsApp, llamar a la clínica o usar la página de agendar evaluación. El equipo responde con disponibilidad y confirma el servicio de interés.",
   },
   {
-    question: "¿Tengo que hacer el quiz para escribir por WhatsApp?",
+    question: "¿Dónde están ubicados?",
     answer:
-      "No. Puedes escribirnos directamente y el equipo te orienta según tu objetivo. El quiz simplemente te ayuda a organizar tu información antes de hablar con nosotros.",
+      "Aurum Nova Wellness Clinic está en Arecibo, Puerto Rico, en Infinity Health Shared Spaces. Puedes abrir la ubicación desde los enlaces de Google Maps del sitio.",
   },
   {
-    question: "¿Aurum Nova ofrece otros servicios además del programa metabólico?",
+    question: "¿Qué sucede después de escribir por WhatsApp?",
     answer:
-      "Sí. Ofrecemos láser diodo, sueroterapia, inyectables wellness, nutrición, coaching, skin glow, hair support y wellness para hombre y mujer. Todos requieren evaluación según corresponda.",
+      "Se abrirá WhatsApp con un mensaje prellenado y general. No incluyas información clínica sensible en el mensaje inicial; el equipo te orientará sobre el próximo paso.",
   },
 ];
 
@@ -43,7 +43,7 @@ export default function HomeFAQPreview() {
         <div className="container-max flex justify-center">
           <Link
             href="/preguntas-frecuentes"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#C9A84C] hover:text-[#A8872E] transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#7A5A12] hover:text-[#5E4410] transition-colors"
           >
             Ver todas las preguntas frecuentes
             <ArrowRight className="h-3.5 w-3.5" />

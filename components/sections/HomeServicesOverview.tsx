@@ -1,150 +1,136 @@
-// HomeServicesOverview
-// ---------------------------------------------------------------------------
-// Services overview grid (#servicios). Communicates the five core service
-// lines and routes each to its dedicated page. A section-level WhatsApp CTA
-// captures visitors who prefer direct orientation. Static / server-rendered.
-//
-// Compliance: descriptive, non-promissory copy. Laser uses "reducción
-// progresiva" — never "permanente". No guaranteed outcomes.
-
 import Link from "next/link";
-import {
-  Activity,
-  Zap,
-  Sparkles,
-  Droplet,
-  HeartPulse,
-  ArrowRight,
-  MessageCircle,
-  type LucideIcon,
-} from "lucide-react";
-import { whatsappLink } from "@/content/site";
+import { Activity, ArrowRight, Sparkles, Zap, type LucideIcon } from "lucide-react";
+import EditorialMediaSlot from "@/components/media/EditorialMediaSlot";
+import { siteConfig } from "@/content/site";
 
-type Service = {
+type ServiceCard = {
   icon: LucideIcon;
   eyebrow: string;
   title: string;
-  description: string;
+  benefit: string;
+  copy: string;
   href: string;
+  visual: "metabolic" | "laser" | "facial";
 };
 
-const services: Service[] = [
+const services: ServiceCard[] = [
   {
     icon: Activity,
-    eyebrow: "Control metabólico",
-    title: "Programa de control de peso",
-    description:
-      "Programa médico mensual supervisado: evaluación clínica, plan personalizado y seguimiento con métricas reales.",
+    eyebrow: "Programa mensual",
+    title: "Optimización Metabólica",
+    benefit: "Estructura para ordenar objetivos metabólicos con seguimiento.",
+    copy: "El proceso parte de evaluación profesional, orientación individual y medición responsable de progreso.",
     href: "/programa-metabolico",
+    visual: "metabolic",
   },
   {
     icon: Zap,
-    eyebrow: "Tecnología clínica",
-    title: "Láser diodo",
-    description:
-      "Reducción progresiva del vello con tecnología diodo, evaluación por zona y una experiencia clínica privada.",
+    eyebrow: "Tecnología",
+    title: "Láser Diodo",
+    benefit: "Reducción progresiva de vello con evaluación por zona.",
+    copy: "Trabajamos rostro y cuerpo con preparación, cuidado posterior y expectativas realistas.",
     href: "/laser-diodo",
+    visual: "laser",
   },
   {
     icon: Sparkles,
-    eyebrow: "Estética clínica",
-    title: "Estética con enfoque clínico",
-    description:
-      "Tratamientos estéticos guiados por evaluación y orientación profesional, en un entorno clínico premium.",
-    href: "/servicios",
-  },
-  {
-    icon: Droplet,
-    eyebrow: "Faciales & Hydrafacial",
-    title: "Faciales profundos",
-    description:
-      "Limpieza profunda, hidratación avanzada y protocolos personalizados según tu tipo de piel.",
-    href: "/faciales-hydrafacial",
-  },
-  {
-    icon: HeartPulse,
-    eyebrow: "Terapias complementarias",
-    title: "Sueroterapia y apoyo wellness",
-    description:
-      "Sueroterapia, nutrición y apoyo wellness disponibles cuando el médico lo considera apropiado.",
-    href: "/servicios",
+    eyebrow: "Estética",
+    title: "Facial Profundo Personalizado",
+    benefit: "Limpieza profunda y cuidado facial según tipo de piel.",
+    copy: "El protocolo se adapta a sensibilidad, objetivo estético y cuidado posterior recomendado.",
+    href: "/estetica-faciales",
+    visual: "facial",
   },
 ];
 
-const SERVICES_WHATSAPP_MESSAGE =
-  "Hola, quisiera orientación sobre los servicios de Aurum Nova Wellness Clinic y cuál podría aplicar a mi caso.";
+function EditorialVisual({ kind }: { kind: ServiceCard["visual"] }) {
+  if (kind === "laser") {
+    return (
+      <EditorialMediaSlot
+        category="home-laser"
+      />
+    );
+  }
+
+  if (kind === "facial") {
+    return (
+      <EditorialMediaSlot
+        category="home-facial"
+      />
+    );
+  }
+
+  return (
+    <EditorialMediaSlot
+      category="home-metabolic"
+    />
+  );
+}
 
 export default function HomeServicesOverview() {
+  const pricingByHref = new Map<string, string>(
+    siteConfig.activeServices.map((service) => [
+      service.href,
+      service.price,
+    ]),
+  );
+
   return (
-    <section id="servicios" className="section-padding scroll-mt-24 bg-[#FAF8F4]">
+    <section id="servicios" className="scroll-mt-24 bg-[#F8F7F3] px-4 py-16 sm:px-6 md:py-20 lg:px-8">
       <div className="container-max">
-        <div className="mb-12 max-w-2xl sm:mb-14">
-          <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-[#C9A84C]">
+        <div className="mb-10 max-w-2xl">
+          <span className="aurum-eyebrow mb-4">
             Servicios
           </span>
-          <h2 className="mb-4 text-3xl font-semibold leading-[1.05] tracking-[-0.02em] text-[#1A1A1A] sm:text-4xl lg:text-5xl">
-            Todo tu bienestar, en un{" "}
-            <span className="text-[#A8872E]">solo lugar clínico</span>
+          <h2 className="mb-5 font-serif text-4xl font-medium leading-[1.02] tracking-[-0.03em] text-[#151714] sm:text-5xl lg:text-6xl">
+            Tres servicios activos, un mismo estándar de seguimiento.
           </h2>
-          <p className="text-base leading-relaxed text-[#6B6B6B] sm:text-lg">
-            Medicina metabólica, tecnología estética y servicios boutique — cada
-            uno guiado por evaluación profesional y seguimiento estructurado.
+          <p className="text-base leading-relaxed text-[#68645D] sm:text-lg">
+            Cada ruta empieza con evaluación, claridad y expectativas responsables.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 lg:grid-cols-12">
           {services.map((service) => {
             const Icon = service.icon;
             return (
-              <Link
-                key={service.title}
-                href={service.href}
-                className="group flex h-full flex-col rounded-3xl bg-white p-6 ring-1 ring-[#E8E4DA] transition-all duration-300 hover:-translate-y-0.5 hover:ring-[#C9A84C]/35 hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A84C] focus-visible:ring-offset-2"
+              <article
+                key={service.href}
+                className={`aurum-card-hover aurum-surface flex h-full flex-col gap-5 rounded-3xl p-4 ${service.visual === "metabolic" ? "lg:col-span-5" : service.visual === "laser" ? "lg:col-span-4" : "lg:col-span-3"}`}
               >
-                <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#C9A84C]/10 ring-1 ring-[#C9A84C]/20">
-                  <Icon className="h-5 w-5 text-[#C9A84C]" aria-hidden="true" />
-                </span>
-                <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.24em] text-[#A8872E]">
-                  {service.eyebrow}
-                </p>
-                <h3 className="mb-3 text-xl font-semibold leading-snug text-[#1A1A1A]">
-                  {service.title}
-                </h3>
-                <p className="mb-6 flex-1 text-sm leading-relaxed text-[#6B6B6B]">
-                  {service.description}
-                </p>
-                <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#A8872E] transition-colors group-hover:text-[#C9A84C]">
-                  Ver más
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </Link>
+                <EditorialVisual kind={service.visual} />
+                <div className="flex flex-1 flex-col px-1 pb-1">
+                  <div className="mb-4 flex items-center justify-between gap-4">
+                    <p className="text-xs font-semibold uppercase text-[#7A5A12]">
+                      {service.eyebrow}
+                    </p>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF1EC] text-[#526757] ring-1 ring-[#DDE3DC]">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <h3 className="font-serif text-2xl font-medium leading-tight text-[#151714]">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2 text-xs font-semibold uppercase text-[#7A5A12]">
+                    {service.title} — {pricingByHref.get(service.href)}
+                  </p>
+                  <p className="mt-3 text-sm font-semibold leading-relaxed text-[#171717]">
+                    {service.benefit}
+                  </p>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-[#68645D]">
+                    {service.copy}
+                  </p>
+                  <Link
+                    href={service.href}
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#526757] transition-colors hover:text-[#171717]"
+                  >
+                    Ver servicio y precios
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </article>
             );
           })}
-
-          {/* Direct-orientation CTA card — captures WhatsApp leads in-grid. */}
-          <div className="flex h-full flex-col justify-between rounded-3xl bg-[#1A1A1A] p-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.5)]">
-            <div>
-              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.24em] text-[#E2C97E]">
-                ¿No sabes por dónde empezar?
-              </p>
-              <h3 className="mb-3 text-xl font-semibold leading-snug text-white">
-                Te orientamos según tu objetivo
-              </h3>
-              <p className="text-sm leading-relaxed text-[#BDB7AA]">
-                Escríbenos por WhatsApp y el equipo te ayuda a identificar el
-                servicio o evaluación que mejor aplica a tu caso.
-              </p>
-            </div>
-            <a
-              href={whatsappLink(SERVICES_WHATSAPP_MESSAGE)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#C9A84C] px-6 py-3 text-sm font-semibold text-[#1A1A1A] transition-colors hover:bg-[#A8872E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A84C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1A1A1A]"
-            >
-              <MessageCircle className="h-4 w-4" />
-              Orientación por WhatsApp
-            </a>
-          </div>
         </div>
       </div>
     </section>

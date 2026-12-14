@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageHero from "@/components/sections/PageHero";
 import GeneralLeadForm from "@/components/forms/GeneralLeadForm";
 import GoogleMapsLocationCard from "@/components/ui/GoogleMapsLocationCard";
+import { defaultShareImages } from "@/lib/seo";
 import { MapPin, Phone, Mail, AtSign, MessageCircle } from "lucide-react";
 import { callLink, siteConfig, whatsappLink } from "@/content/site";
 
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 
   alternates: { canonical: "https://aurumnovawellnessclinic.com/contacto" },
   openGraph: {
+    images: defaultShareImages,
     title: "Contacto | Aurum Nova Wellness Clinic",
     description: "Contacta a Aurum Nova Wellness Clinic en Arecibo, Puerto Rico. WhatsApp, teléfono, email e Instagram. Agenda tu evaluación médica inicial.",
     url: "https://aurumnovawellnessclinic.com/contacto",

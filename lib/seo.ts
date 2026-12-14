@@ -1,7 +1,20 @@
 import type { Metadata } from "next";
+import { siteConfig, siteUrl } from "@/content/site";
 
-const BASE_URL = "https://aurumnovawellnessclinic.com";
-const SITE_NAME = "Aurum Nova Wellness Clinic";
+/**
+ * Root share image (app/opengraph-image.tsx). A page's own `openGraph` object
+ * replaces the inherited one, image included, so the page has to name it again.
+ * Next copies it to `twitter:image` when `twitter` sets no images.
+ * Don't use it in a route that has its own image file: `images` overrides it.
+ */
+export const defaultShareImages = [
+  {
+    url: "/opengraph-image",
+    width: 1200,
+    height: 630,
+    alt: "Aurum Nova Wellness Clinic - Seguimiento y optimización clínica en Arecibo",
+  },
+];
 
 interface BuildMetadataOptions {
   title: string;
@@ -24,7 +37,7 @@ export function buildMetadata({
   keywords = [],
   noIndex = false,
 }: BuildMetadataOptions): Metadata {
-  const url = `${BASE_URL}${path}`;
+  const url = siteUrl(path);
 
   return {
     title,
@@ -42,8 +55,8 @@ export function buildMetadata({
       title,
       description,
       url,
-      siteName: SITE_NAME,
-      locale: "es_PR",
+      siteName: siteConfig.name,
+      locale: siteConfig.ogLocale,
       type: "website",
     },
     twitter: {
@@ -59,5 +72,5 @@ export function buildMetadata({
 
 /** Canonical URL helper (use in JSON-LD or href attributes) */
 export function canonicalUrl(path: string) {
-  return `${BASE_URL}${path}`;
+  return siteUrl(path);
 }

@@ -7,6 +7,7 @@ import {
   buildFaqPageSchema,
   weightGoalFaqs,
 } from "@/content/calculator-faqs";
+import { defaultShareImages } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: {
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     "Evalúa tu meta de peso y estima el ritmo semanal necesario para alcanzarla de forma educativa.",
   alternates: { canonical: "/calculadoras/meta-de-peso" },
   openGraph: {
+    images: defaultShareImages,
     title: "Calculadora de Meta de Peso | Aurum Nova Wellness Clinic",
     description:
       "Evalúa tu meta de peso y estima el ritmo semanal necesario para alcanzarla de forma educativa.",

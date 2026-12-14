@@ -96,7 +96,11 @@ export default function FAQSection({
           viewport={{ once: true }}
           className="text-center mb-10"
         >
-          <span className="inline-block text-xs font-semibold tracking-widest uppercase text-[#C9A84C] mb-3">
+          <span
+            className={`inline-block text-xs font-semibold tracking-widest uppercase mb-3 ${
+              isDark ? "text-[#C9A84C]" : "text-[#7A5A12]"
+            }`}
+          >
             FAQ
           </span>
           <h2 className={`text-2xl sm:text-3xl font-semibold mb-3 ${isDark ? "text-white" : "text-[#1A1A1A]"}`}>

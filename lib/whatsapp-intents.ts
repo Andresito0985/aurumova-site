@@ -20,6 +20,7 @@ export type WhatsAppIntent =
   | "laboratorios"
   | "contacto_general"
   | "agendar_evaluacion"
+  | "estetica_faciales"
   | "inyectables"
   | "sueroterapia"
   | "nutricion"
@@ -42,9 +43,9 @@ export type WhatsAppIntentParams = {
 
 const BASE_MESSAGES: Record<WhatsAppIntent, (p?: WhatsAppIntentParams) => string> = {
   home_general: () =>
-    "Hola, quiero orientación sobre los servicios de Aurum Nova Wellness Clinic.",
+    "Hola, quiero coordinar una evaluación en Aurum Nova Wellness Clinic.",
   programa_metabolico: () =>
-    "Hola, me interesa el Programa Metabólico de Aurum Nova. Quisiera orientación para saber si puedo cualificar.",
+    "Hola, quiero coordinar una evaluación para el Programa de Optimización Metabólica de Aurum Nova.",
   quiz_started: () =>
     "Hola, comencé el Quiz Metabólico de Aurum Nova y quisiera orientación.",
   quiz_completed: (p) => {
@@ -52,39 +53,41 @@ const BASE_MESSAGES: Record<WhatsAppIntent, (p?: WhatsAppIntentParams) => string
     return `Hola, completé el Quiz Metabólico de Aurum Nova.${who} Quisiera compartir mi resultado para orientación.`;
   },
   laser_diodo: () =>
-    "Hola, me interesa el láser diodo de Aurum Nova. Quisiera orientación sobre zonas, paquetes y evaluación.",
+    "Hola, quiero coordinar una evaluación para Láser Diodo en Aurum Nova.",
   laser_zone_interest: (p) => {
     const zone = p?.zone ? ` en la zona ${p.zone}` : "";
     return `Hola, me interesa el láser diodo de Aurum Nova${zone}. Quisiera orientación sobre paquetes y evaluación por zona.`;
   },
   servicios_general: () =>
-    "Hola, quisiera orientación sobre los servicios de Aurum Nova Wellness Clinic y cuál podría aplicar a mi caso.",
+    "Hola, quiero coordinar una evaluación en Aurum Nova Wellness Clinic.",
   calculadora_result: (p) => {
     const tool = p?.calculator ? ` (${p.calculator})` : "";
     return `Hola, usé una calculadora educativa${tool} de Aurum Nova y quisiera orientación sobre mis resultados.`;
   },
   laboratorios: () =>
-    "Hola, me interesa orientación sobre análisis de laboratorios y perfil metabólico en Aurum Nova.",
+    "Hola, quiero coordinar una evaluación en Aurum Nova Wellness Clinic.",
   contacto_general: () =>
     "Hola, tengo preguntas sobre Aurum Nova Wellness Clinic.",
   agendar_evaluacion: () =>
     "Hola, quiero coordinar una evaluación en Aurum Nova Wellness Clinic.",
+  estetica_faciales: () =>
+    "Hola, quiero coordinar una evaluación para Facial Profundo Personalizado en Aurum Nova Wellness Clinic.",
   inyectables: () =>
-    "Hola, me interesa orientación sobre el apoyo wellness inyectable en Aurum Nova y la evaluación inicial.",
+    "Hola, quiero coordinar una evaluación en Aurum Nova Wellness Clinic.",
   sueroterapia: () =>
-    "Hola, me interesa orientación sobre sueroterapia IV en Aurum Nova y la evaluación inicial.",
+    "Hola, quiero coordinar una evaluación en Aurum Nova Wellness Clinic.",
   nutricion: () =>
-    "Hola, me interesa orientación nutricional clínica en Aurum Nova.",
+    "Hola, quiero coordinar una evaluación en Aurum Nova Wellness Clinic.",
   coaching: () =>
-    "Hola, me interesa orientación sobre coaching y seguimiento clínico en Aurum Nova.",
+    "Hola, quiero coordinar una evaluación en Aurum Nova Wellness Clinic.",
   skin_glow: () =>
-    "Hola, me interesa orientación sobre Skin Glow en Aurum Nova.",
+    "Hola, quiero coordinar una evaluación en Aurum Nova Wellness Clinic.",
   hair_support: () =>
-    "Hola, me interesa orientación sobre Hair Support en Aurum Nova.",
+    "Hola, quiero coordinar una evaluación en Aurum Nova Wellness Clinic.",
   wellness_hombre: () =>
-    "Hola, me interesa orientación sobre wellness para hombre en Aurum Nova.",
+    "Hola, quiero coordinar una evaluación en Aurum Nova Wellness Clinic.",
   wellness_mujer: () =>
-    "Hola, me interesa orientación sobre wellness para mujer en Aurum Nova.",
+    "Hola, quiero coordinar una evaluación en Aurum Nova Wellness Clinic.",
 };
 
 export function getWhatsAppMessage(
@@ -116,6 +119,7 @@ const PATH_INTENTS: ReadonlyArray<[RegExp, WhatsAppIntent]> = [
   [/^\/perfil-metabolico/, "quiz_completed"],
   [/^\/programa-metabolico/, "programa_metabolico"],
   [/^\/laser-diodo/, "laser_diodo"],
+  [/^\/estetica-faciales/, "estetica_faciales"],
   [/^\/servicios/, "servicios_general"],
   [/^\/analisis-laboratorios/, "laboratorios"],
   [/^\/calculadoras/, "calculadora_result"],

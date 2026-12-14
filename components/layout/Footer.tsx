@@ -1,112 +1,84 @@
-import Link from "next/link";
 import Image from "next/image";
-import { AtSign, Mail, Phone, MapPin, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { AtSign, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { callLink, siteConfig, whatsappLink } from "@/content/site";
 
-const programs = [
-  { label: "Programa Metabólico Integral", href: "/programa-metabolico" },
-  { label: "Láser Diodo High-Tech", href: "/laser-diodo" },
+const primaryLinks = [
+  { label: "Inicio", href: "/" },
   { label: "Servicios", href: "/servicios" },
-  { label: "Sueroterapia Médica", href: "/sueroterapia" },
-  { label: "Inyectables Metabólicos", href: "/inyectables-metabolicos" },
-  { label: "Wellness Mujer", href: "/wellness-mujer" },
-  { label: "Wellness Hombre", href: "/wellness-hombre" },
-  { label: "Skin Glow", href: "/skin-glow" },
-  { label: "Faciales & Hydrafacial", href: "/faciales-hydrafacial" },
-  { label: "Cejas & Brow Wellness", href: "/brows-cejas" },
-  { label: "Hair Support", href: "/hair-support" },
-  { label: "Coaching y Seguimiento", href: "/coaching-seguimiento" },
+  { label: "Nuestro enfoque", href: "/nuestro-enfoque" },
+  { label: "Conócenos", href: "/equipo" },
+  { label: "Preguntas", href: "/preguntas-frecuentes" },
+  { label: "Agendar", href: "/agendar-evaluacion" },
 ];
 
-// Legal column — kept tight per launch nav strategy. Enfoque Clínico,
-// Seguridad y Elegibilidad and Preguntas Frecuentes moved into `resources`
-// since they're informational/clinical references, not legal docs.
-const legal = [
-  { label: "Aviso Médico", href: "/disclaimer-medico" },
+const legalLinks = [
+  { label: "Aviso médico", href: "/disclaimer-medico" },
   { label: "Privacidad", href: "/privacidad" },
   { label: "Términos", href: "/terminos" },
-];
-
-// /analisis-laboratorios route stays alive for SEO/backlinks but is demoted
-// from prominent surfaces — /evaluacion-metabolica-avanzada is now the
-// primary lab/metabolic education entry point.
-const resources = [
-  { label: "Evaluación metabólica avanzada", href: "/evaluacion-metabolica-avanzada" },
-  { label: "Perfil metabólico integral", href: "/perfil-metabolico" },
-  { label: "Quiz metabólico", href: "/quiz-metabolico" },
-  { label: "Calculadoras", href: "/calculadoras" },
-  { label: "Enfoque clínico", href: "/enfoque-clinico" },
-  { label: "Seguridad y elegibilidad", href: "/seguridad-elegibilidad" },
-  { label: "Preguntas frecuentes", href: "/preguntas-frecuentes" },
 ];
 
 export default function Footer() {
   return (
     <footer className="bg-[#111111] text-white">
-      <div className="container-max px-4 sm:px-6 lg:px-8 pt-16 pb-28 lg:pb-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-
-          {/* Brand + disclaimer excerpt */}
-          <div className="lg:col-span-1">
-            <div className="mb-4">
-              <Image
-                src="/brand/aurum-nova-logo-transparent-4096.png"
-                alt="Aurum Nova"
-                width={40}
-                height={40}
-                className="h-10 w-10 object-contain mb-3"
-              />
-              <span className="text-xl font-semibold tracking-wide text-white">Aurum Nova</span>
-              <span className="block text-xs tracking-[0.2em] uppercase text-[#C9A84C] font-medium mt-0.5">
-                Wellness Clinic
-              </span>
-            </div>
-            <p className="text-[#6B6B6B] text-xs leading-relaxed mb-5">
-              La información en este website es educativa y no sustituye una evaluación médica.
-              Los servicios médicos, terapias, sueroterapia, inyectables y cualquier formulación
-              personalizada requieren evaluación clínica individual. No todos los pacientes son
-              candidatos. Los resultados pueden variar.
+      <div className="container-max px-4 pb-24 pt-12 sm:px-6 lg:px-8 lg:pb-10">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-[1.25fr_0.85fr_0.85fr_1.05fr]">
+          <div>
+            <Image
+              src="/brand/aurum-nova-monogram-512.png"
+              alt=""
+              width={42}
+              height={42}
+              className="mb-3 h-10 w-10 object-contain"
+            />
+            <p className="text-xl font-semibold tracking-wide text-white">Aurum Nova</p>
+            <p className="mt-0.5 text-xs font-medium uppercase tracking-[0.2em] text-[#C9A84C]">
+              Wellness Clinic
             </p>
-            <div className="flex items-center gap-3">
+            <p className="mt-5 max-w-sm text-xs leading-relaxed text-[#9A9A9A]">
+              Seguimiento y optimización clínica con evaluación profesional,
+              tecnología y acompañamiento organizado en Arecibo.
+            </p>
+            <div className="mt-5 flex items-center gap-3">
               <a
                 href={siteConfig.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center w-9 h-9 rounded-full border border-[#3D3D3D] hover:border-[#C9A84C] hover:text-[#C9A84C] transition-all text-[#9A9A9A]"
-                aria-label="Instagram @aurumnovawc"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#3D3D3D] text-[#9A9A9A] transition-colors hover:border-[#C9A84C] hover:text-[#C9A84C]"
+                aria-label={`Instagram ${siteConfig.instagram}`}
               >
-                <AtSign className="w-4 h-4" />
+                <AtSign className="h-4 w-4" />
               </a>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="flex items-center justify-center w-9 h-9 rounded-full border border-[#3D3D3D] hover:border-[#C9A84C] hover:text-[#C9A84C] transition-all text-[#9A9A9A]"
-                aria-label="Email"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#3D3D3D] text-[#9A9A9A] transition-colors hover:border-[#C9A84C] hover:text-[#C9A84C]"
+                aria-label="Enviar email"
               >
-                <Mail className="w-4 h-4" />
+                <Mail className="h-4 w-4" />
               </a>
               <a
-                href={whatsappLink("Hola, quisiera agendar una evaluación en Aurum Nova Wellness Clinic.")}
+                href={whatsappLink("Hola, quiero agendar una evaluación en Aurum Nova Wellness Clinic.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center w-9 h-9 rounded-full border border-[#3D3D3D] hover:border-[#C9A84C] hover:text-[#C9A84C] transition-all text-[#9A9A9A]"
-                aria-label="WhatsApp"
+                data-tracking-source="footer_social_whatsapp"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#3D3D3D] text-[#9A9A9A] transition-colors hover:border-[#C9A84C] hover:text-[#C9A84C]"
+                aria-label="Escribir por WhatsApp"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="h-4 w-4" />
               </a>
             </div>
           </div>
 
-          {/* Programs */}
           <div>
-            <h4 className="text-xs font-semibold tracking-widest uppercase text-[#C9A84C] mb-4">
-              Programas y servicios
-            </h4>
-            <ul className="space-y-2">
-              {programs.map((item) => (
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-[#C9A84C]">
+              Servicios activos
+            </h2>
+            <ul className="space-y-2.5">
+              {siteConfig.activeServices.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-xs text-[#6B6B6B] hover:text-[#9A9A9A] transition-colors leading-relaxed"
+                    className="text-xs leading-relaxed text-[#9A9A9A] transition-colors hover:text-white"
                   >
                     {item.label}
                   </Link>
@@ -115,29 +87,16 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Legal & Info */}
           <div>
-            <h4 className="text-xs font-semibold tracking-widest uppercase text-[#C9A84C] mb-4">
-              Recursos e información
-            </h4>
-            <ul className="space-y-2 mb-6">
-              {resources.map((item) => (
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-[#C9A84C]">
+              Información
+            </h2>
+            <ul className="space-y-2.5">
+              {primaryLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-xs text-[#6B6B6B] hover:text-[#9A9A9A] transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <ul className="space-y-2 mb-6">
-              {legal.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-xs text-[#6B6B6B] hover:text-[#9A9A9A] transition-colors"
+                    className="text-xs leading-relaxed text-[#9A9A9A] transition-colors hover:text-white"
                   >
                     {item.label}
                   </Link>
@@ -146,43 +105,38 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact + CTA */}
           <div>
-            <h4 className="text-xs font-semibold tracking-widest uppercase text-[#C9A84C] mb-4">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-[#C9A84C]">
               Contacto
-            </h4>
-            <ul className="space-y-3 mb-6">
+            </h2>
+            <ul className="space-y-3">
               <li>
                 <a
-                  href={whatsappLink("Hola, quisiera información sobre Aurum Nova Wellness Clinic.")}
+                  href={whatsappLink("Hola, quiero agendar una evaluación en Aurum Nova Wellness Clinic.")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-3 text-xs text-[#6B6B6B] hover:text-[#9A9A9A] transition-colors"
+                  data-tracking-source="footer_contact_whatsapp"
+                  className="flex items-start gap-3 text-xs text-[#9A9A9A] transition-colors hover:text-white"
                 >
-                  <MessageCircle className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#C9A84C]" />
-                  <span>
-                    WhatsApp: {siteConfig.whatsappDisplay}
-                  </span>
+                  <MessageCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C9A84C]" />
+                  WhatsApp: {siteConfig.whatsappDisplay}
                 </a>
               </li>
               <li>
                 <a
                   href={callLink()}
-                  className="flex items-start gap-3 text-xs text-[#6B6B6B] hover:text-[#9A9A9A] transition-colors"
+                  className="flex items-start gap-3 text-xs text-[#9A9A9A] transition-colors hover:text-white"
                 >
-                  <Phone className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#C9A84C]" />
-                  <span>
-                    Llamadas: {siteConfig.callDisplay}
-                    <span className="block text-[10px] text-[#4A4A4A]">solo llamadas</span>
-                  </span>
+                  <Phone className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C9A84C]" />
+                  Llamadas: {siteConfig.callDisplay}
                 </a>
               </li>
               <li>
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="flex items-start gap-3 text-xs text-[#6B6B6B] hover:text-[#9A9A9A] transition-colors break-all"
+                  className="flex items-start gap-3 break-all text-xs text-[#9A9A9A] transition-colors hover:text-white"
                 >
-                  <Mail className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#C9A84C]" />
+                  <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C9A84C]" />
                   {siteConfig.email}
                 </a>
               </li>
@@ -191,83 +145,61 @@ export default function Footer() {
                   href={siteConfig.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-3 text-xs text-[#6B6B6B] hover:text-[#9A9A9A] transition-colors"
+                  className="flex items-start gap-3 text-xs text-[#9A9A9A] transition-colors hover:text-white"
                 >
-                  <MapPin className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#C9A84C]" />
+                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C9A84C]" />
                   <span>
-                    Aurum Nova Wellness Clinic
-                    <br />
-                    16 Calle Ana Lens Susoni
-                    <br />
-                    Infinity Health Shared Spaces, Arecibo, PR
-                    <span className="mt-1 block text-[#C9A84C]">Ver ubicación en Google Maps</span>
+                    {siteConfig.addressShort}
+                    <span className="mt-1 block text-[#BDB7AA]">
+                      {siteConfig.landmarkNote}
+                    </span>
+                    <span className="mt-1 block text-[#C9A84C]">Ver ubicación</span>
                   </span>
                 </a>
               </li>
               <li>
-                <a
-                  href={siteConfig.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-xs text-[#6B6B6B] hover:text-[#9A9A9A] transition-colors"
-                >
-                  <AtSign className="w-3.5 h-3.5 shrink-0 text-[#C9A84C]" />
-                  {siteConfig.instagram}
-                </a>
+                <div className="flex items-start gap-3 text-xs text-[#9A9A9A]">
+                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C9A84C]" />
+                  <span>
+                    {siteConfig.displayHours.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </span>
+                </div>
               </li>
             </ul>
-
             <a
-              href={whatsappLink("Hola, quisiera agendar mi evaluación médica en Aurum Nova Wellness Clinic.")}
+              href={whatsappLink("Hola, quiero coordinar una evaluación en Aurum Nova Wellness Clinic.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#C9A84C] hover:bg-[#A8872E] text-[#1A1A1A] text-xs font-semibold px-5 py-2.5 rounded-full transition-all duration-200 w-full justify-center"
+              data-tracking-source="footer_primary"
+              className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#C9A84C] px-5 py-3 text-xs font-semibold text-[#1A1A1A] transition-colors hover:bg-[#A8872E]"
             >
-              <MessageCircle className="w-3.5 h-3.5" />
-              Agendar por WhatsApp
+              <MessageCircle className="h-3.5 w-3.5" />
+              Coordinar evaluación
             </a>
           </div>
         </div>
 
-        {/* Bottom disclaimer + copyright */}
-        <div className="mt-12 pt-8 border-t border-[#1E1E1E]">
-          <div className="bg-[#0D0D0D] rounded-xl p-5 mb-6">
-            <p className="text-[10px] font-semibold text-[#4A4A4A] uppercase tracking-wider mb-2">
-              Aviso Médico y Legal
-            </p>
-            <div className="space-y-2 text-[10px] text-[#3D3D3D] leading-relaxed">
-              <p>
-                La información en este sitio web es de carácter educativo e informativo únicamente y no
-                constituye consejo médico, diagnóstico ni prescripción. Todos los programas y terapias
-                requieren evaluación médica individualizada. No todos los pacientes son candidatos. Los
-                resultados individuales varían.
-              </p>
-              <p>
-                Los medicamentos formulados no son aprobados por FDA ni son equivalentes genéricos de
-                medicamentos aprobados por FDA. Su uso requiere evaluación médica individual, prescripción
-                profesional y revisión de riesgos, beneficios, historial clínico y contraindicaciones.
-              </p>
-              <p>
-                Cuando clínicamente indicado, Aurum Nova puede coordinar con farmacias de formulación
-                para terapias personalizadas bajo prescripción médica individual.
-              </p>
-              <p>
-                Para emergencias médicas, llama al 911 o acude al área de emergencias más cercana.
-                Aurum Nova no es un servicio de emergencias médicas.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <p className="text-[10px] text-[#3D3D3D]">
+        <div className="mt-9 border-t border-[#242424] pt-6">
+          <p className="max-w-3xl text-[10px] leading-relaxed text-[#BDB7AA]">
+            Aviso médico: la información en este website es educativa y no
+            constituye diagnóstico, prescripción ni consejo médico. Todos los
+            servicios requieren evaluación individual según corresponda y los
+            resultados pueden variar.
+          </p>
+          <div className="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <p className="text-[10px] text-[#9A9A9A]">
               © {new Date().getFullYear()} Aurum Nova Wellness Clinic. Todos los derechos reservados.
             </p>
             <div className="flex flex-wrap gap-4">
-              {legal.map((item) => (
+              {legalLinks.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="text-[10px] text-[#3D3D3D] hover:text-[#6B6B6B] transition-colors"
+                  className="text-[10px] text-[#9A9A9A] transition-colors hover:text-white"
                 >
                   {item.label}
                 </Link>

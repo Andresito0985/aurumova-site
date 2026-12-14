@@ -1,3 +1,13 @@
+// FUTURE WIRING — official visual assets
+// ---------------------------------------------------------------------------
+// When approved photography arrives, swap each `EditorialFrame` in the
+// procedure gallery for an <OfficialImageSlot> reading from:
+//   officialVisualAssets.services.browsCejas.{shaping,tint,lamination,lashLifting}
+// The hero `ProductHeroBlock`'s `visual` slot can be wired to:
+//   officialVisualAssets.services.browsCejas.hero
+// Registry: content/official-visual-assets.ts
+// Folder:   /public/images/official/services/brows-cejas/
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -22,6 +32,7 @@ import {
   browServices,
   browsFaqs,
 } from "@/content/brows-services";
+import { defaultShareImages } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Diseño de Cejas & Brow Wellness | Aurum Nova Wellness Clinic",
@@ -39,6 +50,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${siteConfig.url}/brows-cejas` },
   openGraph: {
+    images: defaultShareImages,
     title: "Diseño de Cejas & Brow Wellness | Aurum Nova Wellness Clinic",
     description:
       "Servicios boutique de cejas y pestañas en un ambiente premium y personalizado.",

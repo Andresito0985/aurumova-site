@@ -44,7 +44,7 @@ import {
 } from "@/content/laser-visuals";
 
 const CTA_WHATSAPP_MESSAGE =
-  "Hola, me interesa agendar una evaluación para Láser Diodo High-Tech en Aurum Nova. Me gustaría conocer los planes disponibles.";
+  "Hola, quiero coordinar una evaluación para Láser Diodo en Aurum Nova.";
 
 /**
  * Editorial dark frame for the hero visual slot. Renders the approved
@@ -100,18 +100,18 @@ export default function LaserHero() {
   return (
     <ProductHeroBlock
       variant="dark"
-      eyebrow="Láser Diodo High-Tech"
+      eyebrow="Láser Diodo"
       headline="Reducción de vello con"
       highlight="tecnología diodo"
       subhead="Una experiencia láser privada y guiada para trabajar la reducción progresiva del vello por zona, con evaluación de piel, densidad de vello y plan de seguimiento."
-      supportingText="El diodo nos ofrece un balance clínico entre precisión, apoyo de enfriamiento y personalización por zona — sin atajos ni promesas absolutas."
+      supportingText="La recomendación se adapta por zona, fototipo, densidad del vello y tolerancia. No prometemos eliminación permanente."
       primaryCta={{
-        label: "Agendar evaluación",
+        label: "Coordinar evaluación",
         href: whatsappLink(CTA_WHATSAPP_MESSAGE),
         external: true,
       }}
       secondaryCta={{
-        label: "Ver planes disponibles",
+        label: "Conocer planes",
         href: "#planes-laser",
       }}
       footnote="Los resultados varían según zona, tipo de piel, características del vello y adherencia al plan. Se requiere evaluación previa por zona. No prometemos eliminación permanente ni una experiencia sin sensación."

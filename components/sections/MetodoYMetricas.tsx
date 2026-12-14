@@ -103,7 +103,7 @@ export default function MetodoYMetricas() {
           <p className="text-base text-[#9A9A9A] leading-relaxed max-w-xl">
             Sin atajos, sin promesas vacías. Cuatro pasos de precisión clínica y
             métricas objetivas en cada seguimiento — no dependemos de cómo te
-            "sientes" ese día.
+            &quot;sientes&quot; ese día.
           </p>
         </div>
 

@@ -5,7 +5,7 @@ import { join } from "node:path";
 // Image metadata exported per Next 16 opengraph-image convention.
 // Next.js automatically injects <meta property="og:image"> + width/height/type/alt.
 export const alt =
-  "Aurum Nova Wellness Clinic — Premium Medical Wellness, Arecibo Puerto Rico";
+  "Aurum Nova Wellness Clinic - Seguimiento y optimización clínica en Arecibo";
 
 export const size = {
   width: 1200,
@@ -37,41 +37,11 @@ export default async function OpenGraphImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #1A1A1A 0%, #0E0E0E 100%)",
+          background: "#F7F5F0",
           position: "relative",
         }}
       >
-        {/* Radial gold glow behind the logo */}
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            background:
-              "radial-gradient(circle at 50% 38%, rgba(201,168,76,0.22) 0%, rgba(201,168,76,0.06) 30%, transparent 55%)",
-            display: "flex",
-          }}
-        />
-
-        {/* Subtle clinical grid texture */}
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            backgroundImage:
-              "linear-gradient(#C9A84C 1px, transparent 1px), linear-gradient(90deg, #C9A84C 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-            opacity: 0.04,
-            display: "flex",
-          }}
-        />
-
-        {/* Thin gold inset frame */}
+        {/* Thin champagne inset frame */}
         <div
           style={{
             position: "absolute",
@@ -79,7 +49,7 @@ export default async function OpenGraphImage() {
             left: 32,
             right: 32,
             bottom: 32,
-            border: "1px solid rgba(201,168,76,0.32)",
+            border: "1px solid #E6E0D5",
             borderRadius: 6,
             display: "flex",
           }}
@@ -113,18 +83,15 @@ export default async function OpenGraphImage() {
           }}
         />
 
-        {/* Logo — centered with soft drop shadow glow */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {/* Official logo */}
         <img
           src={logoSrc}
           alt=""
-          width={240}
-          height={240}
+          width={190}
+          height={190}
           style={{
             objectFit: "contain",
             marginBottom: 30,
-            filter:
-              "drop-shadow(0 12px 36px rgba(201,168,76,0.35)) drop-shadow(0 0 18px rgba(201,168,76,0.18))",
           }}
         />
 
@@ -133,8 +100,8 @@ export default async function OpenGraphImage() {
           style={{
             fontSize: 58,
             fontWeight: 700,
-            color: "#FFFFFF",
-            letterSpacing: -1.5,
+            color: "#171717",
+            letterSpacing: 0,
             textAlign: "center",
             lineHeight: 1.02,
             marginBottom: 24,
@@ -160,27 +127,26 @@ export default async function OpenGraphImage() {
           style={{
             fontSize: 22,
             color: "#E2C97E",
-            letterSpacing: 6,
+            letterSpacing: 2,
             textTransform: "uppercase",
             fontWeight: 600,
             marginBottom: 16,
             display: "flex",
           }}
         >
-          Premium Medical Wellness
+          Seguimiento y optimización clínica
         </div>
 
-        {/* Location */}
         <div
           style={{
             fontSize: 22,
-            color: "#F4EBD0",
-            letterSpacing: 1,
+            color: "#68645D",
+            letterSpacing: 0,
             fontWeight: 400,
             display: "flex",
           }}
         >
-          Arecibo · Puerto Rico
+          El cuidado no termina en la consulta. Arecibo, Puerto Rico.
         </div>
       </div>
     ),

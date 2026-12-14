@@ -17,7 +17,7 @@ export default function MedicalDisclaimer({
     return (
       <p className={`text-xs text-[#9A9A9A] leading-relaxed ${className}`}>
         {custom ??
-          "Todos los programas requieren evaluación médica individual. No todos los pacientes califican. Los resultados individuales varían."}
+          "Todos los servicios requieren evaluación individual. No todos los pacientes califican. Los resultados individuales varían."}
       </p>
     );
   }
@@ -28,7 +28,7 @@ export default function MedicalDisclaimer({
         <ShieldCheck className="w-3.5 h-3.5 text-[#C9A84C] shrink-0 mt-0.5" />
         <p>
           {custom ??
-            "Todos los programas requieren evaluación médica individual. No todos los pacientes son candidatos. Los resultados individuales varían."}
+            "Todos los servicios requieren evaluación individual. No todos los pacientes son candidatos. Los resultados individuales varían."}
         </p>
       </div>
     );
@@ -48,8 +48,8 @@ export default function MedicalDisclaimer({
         <div className="space-y-1.5 text-xs text-[#6B6B6B] leading-relaxed">
           <p>
             La información en este sitio es educativa e informativa, y no constituye consejo médico,
-            diagnóstico ni prescripción. Todos los programas requieren evaluación médica
-            individualizada. No todos los pacientes son candidatos. Los resultados individuales varían.
+            diagnóstico ni prescripción. Todos los servicios requieren evaluación
+            individual. No todos los pacientes son candidatos. Los resultados individuales varían.
           </p>
           {includeCompounding && (
             <p>

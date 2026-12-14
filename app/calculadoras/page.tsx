@@ -25,6 +25,7 @@ import {
   buildFaqPageSchema,
   calculatorHubFaqs,
 } from "@/content/calculator-faqs";
+import { defaultShareImages } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: {
@@ -42,6 +43,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/calculadoras" },
   openGraph: {
+    images: defaultShareImages,
     title: "Calculadoras de Peso y Bienestar | Aurum Nova Wellness Clinic",
     description:
       "Herramientas educativas para entender IMC, metas de peso, déficit calórico e hidratación como punto de partida orientativo.",

@@ -1,24 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { defaultShareImages } from "@/lib/seo";
 import { ArrowLeft } from "lucide-react";
+import { callLink, siteConfig, siteUrl, whatsappLink } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Política de Privacidad | Aurum Nova Wellness Clinic",
+  title: "Política de privacidad",
   description:
     "Política de privacidad de Aurum Nova Wellness Clinic. Información sobre qué datos recopilamos, cómo los usamos y cómo protegemos tu información.",
 
-  alternates: { canonical: "https://aurumnovawellnessclinic.com/privacidad" },
+  alternates: { canonical: siteUrl("/privacidad") },
   openGraph: {
-    title: "Política de Privacidad | Aurum Nova Wellness Clinic",
+    images: defaultShareImages,
+    title: "Política de privacidad | Aurum Nova",
     description: "Política de privacidad de Aurum Nova Wellness Clinic. Información sobre qué datos recopilamos, cómo los usamos y cómo protegemos tu información.",
-    url: "https://aurumnovawellnessclinic.com/privacidad",
-    siteName: "Aurum Nova Wellness Clinic",
-    locale: "es_PR",
+    url: siteUrl("/privacidad"),
+    siteName: siteConfig.name,
+    locale: siteConfig.ogLocale,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Política de Privacidad | Aurum Nova Wellness Clinic",
+    title: "Política de privacidad | Aurum Nova",
     description: "Política de privacidad de Aurum Nova Wellness Clinic. Información sobre qué datos recopilamos, cómo los usamos y cómo protegemos tu información.",
   },
   robots: { index: false, follow: false },
@@ -38,11 +41,13 @@ export default function PrivacidadPage() {
 
         <div className="mb-8">
           <h1 className="text-3xl font-semibold text-[#1A1A1A] mb-2">Política de Privacidad</h1>
-          <p className="text-sm text-[#9A9A9A]">Aurum Nova Wellness Clinic · Última actualización: 2026</p>
+          <p className="text-sm text-[#9A9A9A]">
+            {siteConfig.name} · Última actualización: {siteConfig.legalLastUpdated}
+          </p>
         </div>
 
-        <div className="bg-[#1A1A1A] border border-[#2D2D2D] rounded-2xl p-5 mb-8">
-          <p className="text-sm text-[#9A9A9A] leading-relaxed">
+        <div className="bg-white border border-[#E8E4DA] rounded-2xl p-5 mb-8">
+          <p className="text-sm text-[#6B6B6B] leading-relaxed">
             En Aurum Nova Wellness Clinic respetamos tu privacidad. Esta política explica qué
             información recopilamos cuando usas nuestro sitio web o te comunicas con nuestro
             equipo, cómo la usamos y cómo la protegemos.
@@ -60,19 +65,16 @@ export default function PrivacidadPage() {
               <div>
                 <p className="text-xs font-semibold text-[#3D3D3D] uppercase tracking-wider mb-1.5">Datos de contacto</p>
                 <p className="text-sm text-[#6B6B6B] leading-relaxed">
-                  Cuando completas un formulario en nuestro sitio, nos contactas por WhatsApp o te comunicas con nosotros directamente, podemos recopilar: nombre, número de teléfono y/o WhatsApp, dirección de correo electrónico, y la zona o servicio de interés que indiques voluntariamente.
-                </p>
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-[#3D3D3D] uppercase tracking-wider mb-1.5">Información de salud proporcionada voluntariamente</p>
-                <p className="text-sm text-[#6B6B6B] leading-relaxed">
-                  Cuando completas formularios específicos de servicio (evaluación metabólica, láser diodo, etc.), puedes proporcionar voluntariamente información general sobre objetivos de salud, peso aproximado, estatura y zona de interés. Esta información se usa únicamente para preparar y coordinar tu evaluación médica inicial. La información clínica detallada se recopila exclusivamente durante la consulta médica presencial — no a través de este sitio web.
+                  Cuando completas un formulario en nuestro sitio, nos contactas por WhatsApp o te comunicas con nosotros directamente, podemos recopilar: nombre, número de teléfono y/o WhatsApp, servicio general de interés, horario preferido y consentimiento para contacto. No solicitamos diagnósticos, medicamentos, peso, historial médico detallado ni información clínica sensible en formularios comerciales del sitio.
                 </p>
               </div>
               <div>
                 <p className="text-xs font-semibold text-[#3D3D3D] uppercase tracking-wider mb-1.5">Información técnica</p>
                 <p className="text-sm text-[#6B6B6B] leading-relaxed">
                   Como la mayoría de los sitios web, podemos recopilar automáticamente información técnica básica (tipo de navegador, páginas visitadas, tiempo en el sitio) para mejorar la experiencia. Esta información no te identifica individualmente.
+                </p>
+                <p className="mt-2 text-sm text-[#6B6B6B] leading-relaxed">
+                  El sitio puede usar Vercel Web Analytics, Vercel Speed Insights, Google Analytics o Meta Pixel si sus variables públicas están configuradas. Los eventos de conversión se limitan a acciones como clics de WhatsApp, llamadas, mapas, vistas de servicios e inicio de reserva; no enviamos nombre, teléfono, email, diagnósticos, medicamentos, peso ni texto libre a analytics.
                 </p>
               </div>
             </div>
@@ -87,7 +89,7 @@ export default function PrivacidadPage() {
               <div>
                 <p className="text-xs font-semibold text-[#3D3D3D] uppercase tracking-wider mb-1.5">Propósitos de uso</p>
                 <p className="text-sm text-[#6B6B6B] leading-relaxed">
-                  La información que nos proporcionas se utiliza exclusivamente para: contactarte en respuesta a tu consulta, coordinar y confirmar tu evaluación médica inicial, orientarte sobre programas y servicios, y dar seguimiento a tu comunicación con el equipo de Aurum Nova.
+                  La información que nos proporcionas se utiliza exclusivamente para: contactarte en respuesta a tu consulta, coordinar y confirmar tu evaluación, orientarte sobre servicios activos y dar seguimiento a tu comunicación con el equipo de Aurum Nova.
                 </p>
               </div>
               <div>
@@ -126,7 +128,7 @@ export default function PrivacidadPage() {
               WhatsApp y comunicación directa
             </h2>
             <p className="text-sm text-[#6B6B6B] leading-relaxed">
-              Cuando nos contactas a través de WhatsApp, las conversaciones están sujetas a las políticas de privacidad de WhatsApp / Meta, además de esta política. Utilizamos WhatsApp únicamente para coordinar consultas, responder preguntas y dar seguimiento a tu interés en los servicios de Aurum Nova.
+              Cuando nos contactas a través de WhatsApp, las conversaciones están sujetas a las políticas de privacidad de WhatsApp / Meta, además de esta política. Utilizamos WhatsApp únicamente para coordinar consultas, responder preguntas y dar seguimiento a tu interés en los servicios de Aurum Nova. El mensaje prellenado del sitio es general y editable; evita incluir información clínica sensible en el primer mensaje.
             </p>
           </div>
 
@@ -140,6 +142,9 @@ export default function PrivacidadPage() {
                 <p className="text-xs font-semibold text-[#3D3D3D] uppercase tracking-wider mb-1.5">Medidas de seguridad</p>
                 <p className="text-sm text-[#6B6B6B] leading-relaxed">
                   Tomamos precauciones razonables para proteger la información que nos proporcionas. Sin embargo, ningún sistema de transmisión de datos por internet es completamente seguro. No podemos garantizar la seguridad absoluta de los datos transmitidos electrónicamente. Por esta razón, te recomendamos no compartir información médica sensible a través de formularios web o mensajería electrónica.
+                </p>
+                <p className="mt-2 text-sm text-[#6B6B6B] leading-relaxed">
+                  Retenemos comunicaciones de contacto solo durante el tiempo razonablemente necesario para responder, coordinar la evaluación, cumplir obligaciones aplicables o mantener continuidad de servicio. Puedes solicitar corrección o eliminación de tus datos de contacto escribiendo al canal indicado abajo.
                 </p>
               </div>
             </div>
@@ -174,26 +179,24 @@ export default function PrivacidadPage() {
               Para preguntas sobre esta política, solicitudes de acceso a tus datos o cualquier inquietud sobre el manejo de tu información:
             </p>
             <div className="bg-[#FAF8F4] border border-[#E8E4DA] rounded-xl p-4 space-y-1.5 text-sm">
-              <p className="font-semibold text-[#1A1A1A]">Aurum Nova Wellness Clinic</p>
-              <p className="text-[#6B6B6B]">
-                16 Calle Ana Lens Susoni, Infinity Health Shared Spaces, Arecibo, Puerto Rico
-              </p>
-              <a href="mailto:aurumnovawc@gmail.com" className="block text-[#C9A84C] hover:underline">
-                aurumnovawc@gmail.com
+              <p className="font-semibold text-[#1A1A1A]">{siteConfig.name}</p>
+              <p className="text-[#6B6B6B]">{siteConfig.address}</p>
+              <a href={`mailto:${siteConfig.email}`} className="block text-[#C9A84C] hover:underline">
+                {siteConfig.email}
               </a>
               <a
-                href="https://wa.me/19396410504"
+                href={whatsappLink("Hola, tengo una pregunta sobre la política de privacidad de Aurum Nova.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block text-[#C9A84C] hover:underline"
               >
-                WhatsApp: 939-641-0504
+                WhatsApp: {siteConfig.whatsappDisplay}
               </a>
-              <a href="tel:19396410504" className="block text-[#C9A84C] hover:underline">
-                Llamadas: +1 (939) 641-0504
+              <a href={callLink()} className="block text-[#C9A84C] hover:underline">
+                Llamadas: {siteConfig.callDisplay}
               </a>
               <a
-                href="https://maps.app.goo.gl/FzhFftbpyGhMNzvE6"
+                href={siteConfig.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block text-[#C9A84C] hover:underline"

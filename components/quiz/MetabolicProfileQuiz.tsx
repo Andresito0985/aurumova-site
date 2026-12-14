@@ -1339,7 +1339,7 @@ export default function MetabolicProfileQuiz() {
                   <div className="px-6 py-6 sm:px-8 space-y-6">
                     <div className="bg-[#FAF8F4] border border-[#E8E4DA] rounded-xl p-4 mb-2">
                       <p className="text-xs text-[#6B6B6B] leading-relaxed">
-                        Esta sección evalúa factores de seguridad clínica. Es importante responder con precisión. Si no estás seguro/a, selecciona "No estoy seguro/a".
+                        Esta sección evalúa factores de seguridad clínica. Es importante responder con precisión. Si no estás seguro/a, selecciona &quot;No estoy seguro/a&quot;.
                       </p>
                     </div>
 

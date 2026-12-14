@@ -15,6 +15,7 @@ import CTABanner from "@/components/ui/CTABanner";
 import MedicalDisclaimer from "@/components/ui/MedicalDisclaimer";
 import HeadlineReveal from "@/components/motion/HeadlineReveal";
 import MagneticCTA from "@/components/motion/MagneticCTA";
+import { defaultShareImages } from "@/lib/seo";
 import { LAB_ANALYSIS_WORDING } from "@/content/metabolic-protocols";
 import { siteConfig } from "@/content/site";
 
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
     "Conoce cómo Aurum Nova utiliza marcadores de laboratorio para orientar planes metabólicos, wellness y manejo de peso de forma educativa y clínica.",
   alternates: { canonical: `${siteConfig.url}/analisis-laboratorios` },
   openGraph: {
+    images: defaultShareImages,
     title: "Análisis de Laboratorios | Aurum Nova Wellness Clinic",
     description:
       "Laboratorios para contextualizar metabolismo, glucosa, lípidos, tiroides, función hepática, renal y próximos pasos clínicos.",

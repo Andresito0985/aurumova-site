@@ -1,3 +1,15 @@
+// FUTURE WIRING — official visual assets
+// ---------------------------------------------------------------------------
+// When approved photography arrives, replace the inline `HydrafacialVisual`
+// SVG ripple with an <OfficialImageSlot> reading from:
+//   officialVisualAssets.services.facialesHydrafacial.device
+// The home-care `HomeCareVisual` editorial frame can be wired to:
+//   officialVisualAssets.services.facialesHydrafacial.hydrationDetail
+// An additional editorial band on this page could later consume:
+//   officialVisualAssets.services.facialesHydrafacial.treatmentRoom
+// Registry: content/official-visual-assets.ts
+// Folder:   /public/images/official/services/faciales-hydrafacial/
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -22,6 +34,7 @@ import {
   facialServices,
   facialsFaqs,
 } from "@/content/facials-services";
+import { defaultShareImages } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title:
@@ -40,6 +53,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${siteConfig.url}/faciales-hydrafacial` },
   openGraph: {
+    images: defaultShareImages,
     title: "Faciales Profundos & Hydrafacial | Aurum Nova",
     description:
       "Una experiencia facial clínica para limpiar, hidratar y revitalizar la piel con protocolos personalizados.",

@@ -19,6 +19,7 @@ import {
   buildBreadcrumbSchema,
   buildFaqPageSchema,
 } from "@/content/calculator-faqs";
+import { defaultShareImages } from "@/lib/seo";
 import { perfilMetabolicoFaqs } from "@/content/perfil-metabolico";
 
 export const metadata: Metadata = {
@@ -36,6 +37,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/perfil-metabolico" },
   openGraph: {
+    images: defaultShareImages,
     title: "Perfil Metabólico Integral | Aurum Nova Wellness Clinic",
     description:
       "Una sola herramienta educativa que combina IMC, ritmo de pérdida, estimado calórico e hidratación con cautelas clínicas.",

@@ -36,7 +36,7 @@ export default function ResultsTracking() {
               <span className="text-[#A8872E]">no se puede ignorar</span>
             </h2>
             <p className="text-base text-[#6B6B6B] leading-relaxed mb-6">
-              En Aurum Nova no dependemos de cómo te "sientes" ese día ni de fotos de antes
+              En Aurum Nova no dependemos de cómo te &quot;sientes&quot; ese día ni de fotos de antes
               y después. Documentamos métricas clínicas objetivas en cada seguimiento para
               que tu progreso sea real, visible y trazable.
             </p>

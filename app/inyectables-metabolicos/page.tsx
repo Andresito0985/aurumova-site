@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import InyectablesPage from "@/components/pages/InyectablesPage";
+import { defaultShareImages } from "@/lib/seo";
 
 const description =
   "Apoyo wellness inyectable complementario al programa metabólico en Aurum Nova Wellness Clinic, Arecibo. Sujeto a evaluación clínica, historial y criterio profesional. No todos los pacientes cualifican.";
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 
   alternates: { canonical: "https://aurumnovawellnessclinic.com/inyectables-metabolicos" },
   openGraph: {
+    images: defaultShareImages,
     title: "Inyectables Metabólicos de Apoyo | Aurum Nova Wellness",
     description,
     url: "https://aurumnovawellnessclinic.com/inyectables-metabolicos",

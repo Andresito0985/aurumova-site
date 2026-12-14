@@ -15,6 +15,7 @@ interface PageHeroProps {
   subtitle: string;
   ctaText: string;
   ctaMessage: string;
+  ctaHref?: string;
   secondaryCtaText?: string;
   secondaryCtaHref?: string;
   disclaimer?: string;
@@ -31,6 +32,7 @@ export default function PageHero({
   subtitle,
   ctaText,
   ctaMessage,
+  ctaHref,
   secondaryCtaText,
   secondaryCtaHref,
   disclaimer,
@@ -40,22 +42,17 @@ export default function PageHero({
   trackingSource = "page_hero",
 }: PageHeroProps) {
   return (
-    <section className="relative bg-[#FAF8F4] pt-28 pb-16 overflow-hidden">
-      {/* Background gradient accent */}
-      <div
-        className="absolute inset-0 opacity-20 pointer-events-none"
-        style={{
-          backgroundImage: `radial-gradient(ellipse at 80% 20%, ${accentColor}25 0%, transparent 60%)`,
-        }}
-      />
-      <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[#C9A84C]/40 to-transparent" />
+    <section className="relative overflow-hidden bg-[#F8F7F3] pb-16 pt-28 lg:pb-20 lg:pt-32">
+      <div className="aurum-tech-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-48 top-10 h-[32rem] w-[32rem] rounded-full bg-[#8FA493]/15 blur-3xl" aria-hidden="true" />
+      <div className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-[#B99B55]/45 to-transparent" />
 
       <div className="container-max px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Breadcrumb */}
         <motion.div
-          initial={{ opacity: 0, y: -8 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0.2 }}
           className="flex items-center gap-2 mb-8"
         >
           <Link
@@ -73,13 +70,13 @@ export default function PageHero({
           )}
         </motion.div>
 
-        <div className="max-w-3xl">
+        <div className="max-w-4xl">
           {badge && (
             <motion.div
-              initial={{ opacity: 0, y: 8 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="inline-flex items-center gap-2 bg-white border border-[#E8E4DA] rounded-full px-4 py-1.5 mb-5 shadow-sm"
+              transition={{ duration: 0.2 }}
+              className="mb-6 inline-flex items-center gap-2 rounded-full border border-black/[0.07] bg-white/75 px-4 py-2 shadow-sm backdrop-blur"
             >
               <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: accentColor }} />
               <span className="text-xs font-semibold tracking-widest uppercase" style={{ color: accentColor }}>
@@ -90,49 +87,56 @@ export default function PageHero({
 
           <HeadlineReveal
             as="h1"
-            delay={0.15}
-            className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-[-0.025em] leading-[1.02] text-[#1A1A1A] mb-5"
+            delay={0}
+            className="mb-6 font-serif text-5xl font-medium leading-[0.96] tracking-[-0.04em] text-[#151714] sm:text-6xl lg:text-[5.25rem]"
           >
             {title}
             {highlight && (
               <>
                 {" "}
-                <span className="text-[#A8872E]">{highlight}</span>
+                <span className="text-[#526757]">{highlight}</span>
               </>
             )}
           </HeadlineReveal>
 
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25 }}
-            className="text-lg text-[#6B6B6B] leading-relaxed mb-8 max-w-2xl"
+            transition={{ duration: 0.2 }}
+            className="mb-9 max-w-2xl text-lg leading-[1.75] text-[#5F635D]"
           >
             {subtitle}
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 8 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35 }}
+            transition={{ duration: 0.2 }}
             className="flex flex-col sm:flex-row gap-3"
           >
             <MagneticCTA strength={6}>
-              <a
-                href={whatsappLink(ctaMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackWhatsAppClick(trackingSource)}
-                className="inline-flex items-center justify-center gap-2 bg-[#C9A84C] hover:bg-[#A8872E] text-[#1A1A1A] font-semibold px-7 py-3.5 rounded-full text-base transition-all duration-200 shadow-[0_10px_30px_-10px_rgba(201,168,76,0.55)] hover:shadow-[0_14px_40px_-10px_rgba(201,168,76,0.7)] ring-1 ring-black/5"
-              >
-                {ctaText}
-                <ArrowRight className="w-4 h-4" />
-              </a>
+              {ctaHref ? (
+                <Link href={ctaHref} className="aurum-button-primary text-base">
+                  {ctaText}
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              ) : (
+                <a
+                  href={whatsappLink(ctaMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick(trackingSource)}
+                  className="aurum-button-primary text-base"
+                >
+                  {ctaText}
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              )}
             </MagneticCTA>
             {secondaryCtaHref && secondaryCtaText && (
               <Link
                 href={secondaryCtaHref}
-                className="inline-flex items-center justify-center gap-2 bg-white border border-[#E8E4DA] hover:border-[#C9A84C] text-[#1A1A1A] hover:text-[#C9A84C] font-semibold px-7 py-3.5 rounded-full text-base transition-all duration-200"
+                className="aurum-button-secondary text-base"
               >
                 {secondaryCtaText}
               </Link>
@@ -141,9 +145,9 @@ export default function PageHero({
 
           {disclaimer && (
             <motion.p
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
+              transition={{ duration: 0.2 }}
               className="mt-4 text-xs text-[#9A9A9A]"
             >
               * {disclaimer}

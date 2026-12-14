@@ -157,7 +157,7 @@ export default function GoogleMapsLocationCard({
           <div className="min-w-0 flex-1">
             <p
               className={`text-[10px] font-bold uppercase tracking-widest mb-1 ${
-                isDark ? "text-[#E2C97E]" : "text-[#A8872E]"
+                isDark ? "text-[#E2C97E]" : "text-[#7A5A12]"
               }`}
             >
               Ubicación
@@ -185,7 +185,7 @@ export default function GoogleMapsLocationCard({
           className={`inline-flex items-center gap-1.5 text-xs font-semibold transition-colors ${
             isDark
               ? "text-[#E2C97E] group-hover:text-[#C9A84C]"
-              : "text-[#A8872E] group-hover:text-[#C9A84C]"
+              : "text-[#7A5A12] group-hover:text-[#5E4410]"
           }`}
         >
           {actionLabel}

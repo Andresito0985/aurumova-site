@@ -49,7 +49,6 @@ export default function CountUp({
 
   useEffect(() => {
     if (reduce) {
-      setValue(to);
       return;
     }
     const el = ref.current;
@@ -80,7 +79,8 @@ export default function CountUp({
     return () => io.disconnect();
   }, [from, to, duration, reduce]);
 
-  const fmt = value.toLocaleString(locale, {
+  const displayValue = reduce ? to : value;
+  const fmt = displayValue.toLocaleString(locale, {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   });

@@ -15,6 +15,7 @@ import ProductHeroBlock from "@/components/visual/ProductHeroBlock";
 import OfficialImageSlot from "@/components/visual/OfficialImageSlot";
 import TeamSection from "@/components/sections/TeamSection";
 import MetodoAurum from "@/components/sections/MetodoAurum";
+import { defaultShareImages } from "@/lib/seo";
 import { officialVisualAssets } from "@/content/official-visual-assets";
 
 export const metadata: Metadata = {
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
 
   alternates: { canonical: "https://aurumnovawellnessclinic.com/sobre-nosotros" },
   openGraph: {
+    images: defaultShareImages,
     title: "Sobre Aurum Nova Wellness Clinic | Arecibo, Puerto Rico",
     description: "Conoce Aurum Nova Wellness Clinic: clínica premium de bienestar médico en Arecibo, Puerto Rico. Medicina metabólica, estética y wellness con enfoque clínico.",
     url: "https://aurumnovawellnessclinic.com/sobre-nosotros",

@@ -1,11 +1,29 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { ClipboardList, UserCheck, LineChart, RefreshCw } from "lucide-react";
+// MetodoAurum (refactored)
+// ---------------------------------------------------------------------------
+// The 4-card grid is replaced by a vertical narrative timeline:
+// Evaluar · Personalizar · Medir · Ajustar. Each step is an editorial row
+// with a large gold number on the left and a title + body on the right.
+// Connected by a thin vertical hairline so the section reads as a single
+// continuous method, not as four detached tiles.
+//
+// All 4 step contents (`number`, `word`, `title`, `description`) are
+// preserved verbatim from the previous version.
 
-const steps = [
+import { motion, useReducedMotion } from "framer-motion";
+import HeadlineReveal from "@/components/motion/HeadlineReveal";
+import { DUR, EASE_OUT_QUART } from "@/components/motion/easing";
+
+interface Step {
+  number: string;
+  word: string;
+  title: string;
+  description: string;
+}
+
+const steps: Step[] = [
   {
-    icon: ClipboardList,
     number: "01",
     word: "Evaluar",
     title: "Evaluación clínica completa",
@@ -13,7 +31,6 @@ const steps = [
       "Historial médico, análisis de laboratorio, composición corporal y perfil metabólico. No comenzamos sin saber quién eres clínicamente.",
   },
   {
-    icon: UserCheck,
     number: "02",
     word: "Personalizar",
     title: "Protocolo diseñado para ti",
@@ -21,7 +38,6 @@ const steps = [
       "El médico diseña tu plan. No hay paquetes genéricos — cada protocolo responde a tu perfil, objetivos y condiciones individuales.",
   },
   {
-    icon: LineChart,
     number: "03",
     word: "Medir",
     title: "Métricas clínicas reales",
@@ -29,7 +45,6 @@ const steps = [
       "Peso, circunferencias, composición corporal, apetito, tolerancia y adherencia. El progreso se documenta, no se imagina.",
   },
   {
-    icon: RefreshCw,
     number: "04",
     word: "Optimizar",
     title: "Ajuste continuo del protocolo",
@@ -40,66 +55,100 @@ const steps = [
 
 export default function MetodoAurum() {
   const reduce = useReducedMotion();
+
   return (
-    <section className="section-padding bg-[#1A1A1A]">
-      <div className="container-max">
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={reduce ? { duration: 0 } : undefined}
-          className="text-center mb-14"
-        >
-          <span className="inline-block text-xs font-semibold tracking-widest uppercase text-[#C9A84C] mb-3">
-            Nuestro Método
+    <section className="section-padding relative overflow-hidden bg-[#1A1A1A]">
+      {/* Subtle gold radial accents */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-30"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse at 14% 14%, rgba(201,168,76,0.18) 0%, transparent 55%), radial-gradient(ellipse at 86% 86%, rgba(168,135,46,0.12) 0%, transparent 60%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C9A84C]/40 to-transparent"
+      />
+
+      <div className="container-max relative z-10">
+        <div className="mb-12 max-w-2xl sm:mb-16">
+          <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-[#E2C97E]">
+            Cómo trabajamos
           </span>
-          <h2 className="text-3xl sm:text-4xl font-semibold text-white mb-4">
-            El Método{" "}
-            <span className="gold-text-gradient">Aurum</span>
-          </h2>
-          <p className="text-base text-[#9A9A9A] max-w-xl mx-auto leading-relaxed">
-            Cuatro pasos que definen cómo trabajamos: sin atajos, sin promesas vacías,
-            con precisión médica en cada etapa del proceso.
+          <HeadlineReveal
+            as="h2"
+            onMount={false}
+            delay={0.05}
+            className="mb-4 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.02em] leading-[1.05] text-white"
+          >
+            El método{" "}
+            <span className="text-[#E2C97E]">Aurum</span>
+          </HeadlineReveal>
+          <p className="max-w-xl text-base sm:text-lg leading-relaxed text-[#9A9A9A]">
+            Cuatro pasos que definen cómo trabajamos: sin atajos, sin promesas
+            vacías, con precisión clínica en cada etapa del proceso.
           </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {steps.map((step, i) => {
-            const Icon = step.icon;
-            return (
-              <motion.div
-                key={step.number}
-                initial={reduce ? false : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={reduce ? { duration: 0 } : { delay: i * 0.1 }}
-                className="relative bg-[#242424] border border-[#2D2D2D] hover:border-[#C9A84C]/30 rounded-2xl p-6 transition-all duration-300 group"
-              >
-                {/* Connector */}
-                {i < steps.length - 1 && (
-                  <div className="hidden lg:block absolute top-10 left-[calc(100%+10px)] w-5 h-px bg-[#C9A84C]/20 z-10" />
-                )}
-
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-xl bg-[#C9A84C]/10 group-hover:bg-[#C9A84C]/15 flex items-center justify-center transition-colors">
-                    <Icon className="w-5 h-5 text-[#C9A84C]" />
-                  </div>
-                  <div>
-                    <span className="block text-[10px] font-bold text-[#C9A84C]/50 tracking-widest">
-                      {step.number}
-                    </span>
-                    <span className="block text-sm font-bold text-[#C9A84C]">{step.word}</span>
-                  </div>
-                </div>
-
-                <h3 className="text-sm font-semibold text-white mb-2 leading-snug">
-                  {step.title}
-                </h3>
-                <p className="text-xs text-[#9A9A9A] leading-relaxed">{step.description}</p>
-              </motion.div>
-            );
-          })}
         </div>
+
+        {/* Vertical narrative timeline */}
+        <div className="relative max-w-4xl">
+          {/* Connecting hairline behind the step numbers */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[1.65rem] top-3 bottom-3 hidden w-px bg-gradient-to-b from-[#C9A84C]/45 via-[#C9A84C]/20 to-transparent sm:block sm:left-[2.2rem]"
+          />
+
+          <ol className="space-y-12 sm:space-y-14">
+            {steps.map((step, i) => (
+              <motion.li
+                key={step.number}
+                initial={reduce ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px 0px" }}
+                transition={
+                  reduce
+                    ? { duration: 0 }
+                    : {
+                        duration: DUR.slow,
+                        delay: i * 0.08,
+                        ease: EASE_OUT_QUART,
+                      }
+                }
+                className="relative flex items-start gap-5 sm:gap-7"
+              >
+                {/* Gold step number — large editorial display */}
+                <span
+                  aria-hidden="true"
+                  className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#1A1A1A] ring-1 ring-[#C9A84C]/35 shadow-[0_8px_24px_-12px_rgba(201,168,76,0.45)] sm:h-[3.6rem] sm:w-[3.6rem]"
+                >
+                  <span className="text-base font-bold tracking-tight text-[#E2C97E] sm:text-lg">
+                    {step.number}
+                  </span>
+                </span>
+
+                <div className="flex-1 pt-1.5">
+                  <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.32em] text-[#E2C97E]">
+                    {step.word}
+                  </p>
+                  <h3 className="mb-3 text-xl sm:text-2xl font-semibold leading-tight text-white">
+                    {step.title}
+                  </h3>
+                  <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-[#BDB7AA]">
+                    {step.description}
+                  </p>
+                </div>
+              </motion.li>
+            ))}
+          </ol>
+        </div>
+
+        <p className="mt-12 max-w-2xl text-xs leading-relaxed text-[#6B6B6B]">
+          Cada paso del método se aplica según el servicio y el caso clínico
+          individual. La elegibilidad para protocolos específicos se confirma
+          únicamente durante la evaluación profesional.
+        </p>
       </div>
     </section>
   );

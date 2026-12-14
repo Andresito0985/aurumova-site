@@ -25,14 +25,15 @@ export default function CTASection() {
               as="h2"
               onMount={false}
               delay={0.1}
-              className="text-3xl sm:text-4xl lg:text-6xl font-bold tracking-[-0.02em] text-white mb-6 leading-[1.05]"
+              className="text-3xl sm:text-4xl lg:text-6xl font-bold tracking-normal text-white mb-6 leading-[1.05]"
             >
-              Tu transformación comienza con{" "}
-              <span className="text-[#E2C97E]">una evaluación médica</span>
+              Tu próximo paso comienza con{" "}
+              <span className="text-[#E2C97E]">una orientación profesional</span>
             </HeadlineReveal>
             <p className="text-base text-[#9A9A9A] leading-relaxed max-w-xl mx-auto mb-10">
-              Agenda tu consulta inicial con nuestro equipo clínico. Evaluaremos tu historial,
-              objetivos y perfil metabólico para diseñar el programa que mejor se adapta a ti.
+              Agenda tu evaluación por WhatsApp. El equipo te orienta sobre
+              programa metabólico, láser diodo o estética clínica según tu
+              objetivo y elegibilidad.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -44,7 +45,7 @@ export default function CTASection() {
                   className="inline-flex items-center justify-center gap-3 bg-[#C9A84C] hover:bg-[#A8872E] text-[#1A1A1A] font-semibold px-8 py-4 rounded-full text-base transition-all duration-200 shadow-[0_14px_42px_-12px_rgba(201,168,76,0.6)] hover:shadow-[0_18px_50px_-12px_rgba(201,168,76,0.75)] ring-1 ring-black/10"
                 >
                   <MessageCircle className="w-5 h-5" />
-                  Agendar por WhatsApp
+                  Agendar evaluación por WhatsApp
                 </a>
               </MagneticCTA>
               <a
@@ -74,7 +75,7 @@ export default function CTASection() {
                 title: "WhatsApp",
                 value: siteConfig.whatsappDisplay,
                 href: whatsappLink("Hola, tengo una consulta sobre los programas de Aurum Nova Wellness Clinic."),
-                label: "Agendar por WhatsApp",
+                label: "Agendar evaluación por WhatsApp",
               },
               {
                 icon: Phone,
