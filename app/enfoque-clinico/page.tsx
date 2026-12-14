@@ -3,6 +3,7 @@ import { ClipboardList, UserCheck, FlaskConical, Salad, LineChart, Pill, ArrowUp
 import PageHero from "@/components/sections/PageHero";
 import CTABanner from "@/components/ui/CTABanner";
 import MedicalDisclaimer from "@/components/ui/MedicalDisclaimer";
+import { defaultShareImages } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Nuestro Enfoque Clínico | Aurum Nova Wellness Clinic",
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 
   alternates: { canonical: "https://aurumnovawellnessclinic.com/enfoque-clinico" },
   openGraph: {
+    images: defaultShareImages,
     title: "Nuestro Enfoque Clínico | Aurum Nova Wellness Clinic",
     description: "El enfoque clínico de Aurum Nova: evaluación individualizada, plan personalizado, terapia médica cuando aplica, nutrición, seguimiento continuo y referidos cuando es necesario.",
     url: "https://aurumnovawellnessclinic.com/enfoque-clinico",
@@ -102,9 +104,9 @@ export default function EnfoqueClinicoPage() {
       <section className="py-10 bg-white border-b border-[#E8E4DA]">
         <div className="container-max max-w-3xl mx-auto text-center px-4">
           <p className="text-lg text-[#3D3D3D] leading-relaxed font-light">
-            "En Aurum Nova, cada programa comienza con una evaluación individual. Revisamos historial
+            &ldquo;En Aurum Nova, cada programa comienza con una evaluación individual. Revisamos historial
             clínico, medicamentos actuales, objetivos, posibles contraindicaciones y factores de
-            riesgo antes de recomendar cualquier terapia médica."
+            riesgo antes de recomendar cualquier terapia médica.&rdquo;
           </p>
         </div>
       </section>

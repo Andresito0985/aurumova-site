@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-// Refactored /programa-metabolico flow — Apple-inspired visual system.
+// Refactored /programa-metabolico flow — clinical editorial visual system.
 //
-// Page narrative: "No es solo bajar peso. Es medir, interpretar, ajustar
-// y acompañar." Nine sections, each carrying one main idea.
+// Page narrative: "No es solo bajar peso. Es evaluar, personalizar,
+// acompañar y medir." Compact sections, each carrying one main idea.
 //
 // Sections removed from this page (files retained in repo for future use):
 //   - MetabolicWhatIs           → folded into MetabolicHowWeWork
@@ -17,38 +17,38 @@ import type { Metadata } from "next";
 
 import MetabolicHero from "@/components/sections/programa-metabolico/MetabolicHero";
 import MetabolicHowWeWork from "@/components/sections/programa-metabolico/MetabolicHowWeWork";
-import MetabolicDashboardSection from "@/components/sections/programa-metabolico/MetabolicDashboardSection";
-import MetabolicGlucoseMonitoring from "@/components/sections/programa-metabolico/MetabolicGlucoseMonitoring";
 import MetabolicPricing from "@/components/sections/programa-metabolico/MetabolicPricing";
-import MetabolicProfileQuiz from "@/components/quiz/MetabolicProfileQuiz";
 import MetabolicSafetyEligibility from "@/components/sections/programa-metabolico/MetabolicSafetyEligibility";
 import FAQSection from "@/components/sections/FAQSection";
 import MetabolicLeadForm from "@/components/forms/MetabolicLeadForm";
+import ServiceNavigator from "@/components/sections/ServiceNavigator";
 import CTABanner from "@/components/ui/CTABanner";
+import { defaultShareImages } from "@/lib/seo";
+import { siteConfig, siteUrl } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Programa Metabólico Integral | Aurum Nova Wellness Clinic",
+  title: "Optimización Metabólica",
   description:
-    "Programa clínico supervisado de manejo del peso con evaluación médica, plan personalizado, terapia semanal si cualificas, apoyo lipotrópico y seguimiento continuo. Arecibo, Puerto Rico.",
+    "Programa de Optimización Metabólica en Arecibo con evaluación profesional, orientación individual, seguimiento organizado y expectativas responsables.",
   keywords: [
-    "programa metabólico", "manejo de peso", "obesidad", "sobrepeso",
-    "resistencia a la insulina", "síndrome metabólico", "médico Arecibo",
-    "clínica wellness Puerto Rico", "terapia metabólica semanal", "seguimiento metabólico",
+    "optimización metabólica", "programa metabólico Arecibo", "seguimiento metabólico",
+    "manejo de peso Arecibo", "evaluación profesional Arecibo",
   ],
 
-  alternates: { canonical: "https://aurumnovawellnessclinic.com/programa-metabolico" },
+  alternates: { canonical: siteUrl("/programa-metabolico") },
   openGraph: {
-    title: "Programa Metabólico Integral | Aurum Nova Wellness Clinic",
-    description: "Programa clínico supervisado de manejo del peso con evaluación médica, plan personalizado, terapia semanal si cualificas, apoyo lipotrópico y seguimiento continuo. Arecibo, Puerto Rico.",
-    url: "https://aurumnovawellnessclinic.com/programa-metabolico",
-    siteName: "Aurum Nova Wellness Clinic",
-    locale: "es_PR",
+    images: defaultShareImages,
+    title: "Optimización Metabólica | Aurum Nova",
+    description: "Programa de Optimización Metabólica con evaluación profesional, orientación individual y seguimiento organizado en Arecibo.",
+    url: siteUrl("/programa-metabolico"),
+    siteName: siteConfig.name,
+    locale: siteConfig.ogLocale,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Programa Metabólico Integral | Aurum Nova Wellness Clinic",
-    description: "Programa clínico supervisado de manejo del peso con evaluación médica, plan personalizado, terapia semanal si cualificas, apoyo lipotrópico y seguimiento continuo. Arecibo, Puerto Rico.",
+    title: "Optimización Metabólica | Aurum Nova",
+    description: "Evaluación profesional, orientación individual y seguimiento organizado.",
   },
 };
 
@@ -56,87 +56,82 @@ const faqs = [
   {
     question: "¿Quién determina si soy candidato para el programa?",
     answer:
-      "El médico tratante, exclusivamente, durante la evaluación médica inicial. La elegibilidad depende de tu historial clínico, laboratorios, medicamentos actuales y condiciones preexistentes. No existe forma de determinar candidatura sin evaluación presencial.",
+      "La candidatura se revisa durante la evaluación profesional. Depende de tu historial, objetivos, condiciones, medicamentos actuales y criterios de seguridad aplicables. No existe forma responsable de confirmarla sin evaluación.",
   },
   {
-    question: "¿El programa incluye algún inyectable de forma automática?",
+    question: "¿Incluye componentes médicos automáticamente?",
     answer:
-      "No. Los inyectables, incluidos los medicamentos de apoyo metabólico, son prescritos únicamente cuando el médico determina que están indicados clínicamente para tu caso. No todos los pacientes del programa reciben inyectables.",
+      "No. Esta página presenta evaluación profesional, orientación y seguimiento. Cualquier componente clínico adicional, si aplica, requiere evaluación, documentación válida y los acuerdos profesionales correspondientes. No todos los pacientes califican para todo.",
   },
   {
     question: "¿Qué tan rápido voy a perder peso?",
     answer:
-      "Aurum Nova no garantiza resultados específicos de pérdida de peso ni velocidad de progreso. Los resultados dependen de tu perfil metabólico, adherencia al protocolo, condiciones subyacentes y respuesta individual a las terapias. El médico puede establecer metas clínicas realistas después de tu evaluación.",
+      "Aurum Nova no garantiza pérdida de peso, velocidad de progreso ni resultados específicos. El proceso ofrece estructura, orientación y seguimiento; la respuesta depende de múltiples factores individuales.",
   },
   {
-    question: "¿Los medicamentos formulados son seguros?",
+    question: "¿Ordenan laboratorios desde el programa?",
     answer:
-      "Los medicamentos formulados no son aprobados por FDA y no han sido evaluados por FDA en cuanto a seguridad, efectividad ni calidad. Su uso implica riesgos que se discuten individualmente con el médico durante la evaluación. Son preparados por farmacias de formulación acreditadas bajo prescripción médica individual.",
+      "No anunciamos órdenes de laboratorio como servicio activo confirmado desde esta página. Si una evaluación identifica necesidad de información adicional, el equipo orienta los próximos pasos responsables según corresponda.",
   },
   {
     question: "¿Cuánto tiempo dura el programa?",
     answer:
-      "La duración es individualizada y la determina el médico según tu respuesta al protocolo y tus objetivos clínicos. No hay un plazo fijo estándar — algunos pacientes requieren menos tiempo y otros un acompañamiento más prolongado.",
+      "El punto de partida es un programa mensual. La continuidad se revisa según objetivos, adherencia, tolerancia y progreso observado.",
   },
   {
     question: "¿Tengo que hacer dieta o ejercicio para que funcione?",
     answer:
-      "El programa incluye guía nutricional médica. El médico puede indicar cambios de hábitos como parte del protocolo. El nivel de actividad física recomendado se individualiza según tu condición. El programa no reemplaza el valor de hábitos saludables — los complementa clínicamente.",
+      "El programa no reemplaza hábitos saludables. La orientación puede incluir educación sobre alimentación, hidratación, actividad y rutinas realistas según tu punto de partida.",
   },
   {
     question: "¿Puedo estar en el programa si tengo diabetes o hipertensión?",
     answer:
-      "Algunas condiciones como diabetes o hipertensión pueden ser compatibles con el programa si están bajo control médico. Otras pueden ser contraindicaciones dependiendo del estado actual. El médico evaluará tu caso específico durante la consulta inicial.",
+      "Algunas condiciones requieren evaluación más cuidadosa o coordinación con profesionales externos. Informa tu historial y medicamentos durante la coordinación y evita enviar detalles sensibles por WhatsApp.",
   },
   {
     question: "¿Qué pasa si no tolero algún elemento del protocolo?",
     answer:
-      "El seguimiento semanal existe precisamente para detectar esto. Si hay intolerancia a algún elemento — inyectable, suplemento o cualquier otra intervención — el médico ajusta o suspende ese componente. Tu seguridad y tolerancia tienen prioridad sobre el ritmo del programa.",
+      "El seguimiento existe precisamente para revisar tolerancia, comodidad y adherencia. Si algo no es apropiado, se ajusta el proceso o se orienta el próximo paso responsable.",
   },
   {
     question: "¿Cómo empiezo? ¿Hay que pagar la evaluación?",
     answer:
-      "El primer paso es contactarnos por WhatsApp o el formulario de esta página. Te informamos sobre la disponibilidad y los detalles de la evaluación médica inicial. El equipo te explica el proceso completo antes de coordinar la cita.",
+      "El primer paso es contactarnos por WhatsApp o el formulario de esta página. Te informamos disponibilidad, horarios y qué esperar antes de coordinar la evaluación.",
   },
 ];
 
 const CTA_MESSAGE =
-  "Hola, me interesa comenzar una evaluación para discutir el Programa Metabólico de Aurum Nova. ¿Cuáles son los próximos pasos?";
+  "Hola, quiero coordinar una evaluación para el Programa de Optimización Metabólica de Aurum Nova.";
 
 /**
- * Programa Metabólico — Apple-inspired visual system.
+ * Programa Metabólico — clinical editorial visual system.
  *
- *   1. MetabolicHero               — dark hero + DeviceDashboardMockup
- *   2. MetabolicHowWeWork          — Evaluamos / Personalizamos / Medimos / Ajustamos
- *   3. MetabolicDashboardSection   — official dashboard mockup
- *   4. MetabolicGlucoseMonitoring  — patrones de glucosa + ClinicalMetricGraph
- *   5. MetabolicPricing            — protocols (unchanged)
- *   6. MetabolicProfileQuiz        — quiz (unchanged)
- *   7. MetabolicSafetyEligibility  — Safety + Eligibility + Compounding
- *   8. FAQSection                  — unchanged FAQ list
- *   9. MetabolicLeadForm + CTABanner — final conversion surface
+ *   1. MetabolicHero               — warm hero + official editorial slot
+ *   2. MetabolicHowWeWork          — Evaluamos / Personalizamos / Acompañamos / Medimos
+ *   3. MetabolicPricing            — price baseline without medication claims
+ *   4. MetabolicSafetyEligibility  — safety and eligibility
+ *   5. FAQSection                  — FAQ list
+ *   6. MetabolicLeadForm + CTABanner — final conversion surface
  */
 export default function ProgramaMetabolicoPage() {
   return (
     <>
       <MetabolicHero />
       <MetabolicHowWeWork />
-      <MetabolicDashboardSection />
-      <MetabolicGlucoseMonitoring />
       <MetabolicPricing />
-      <MetabolicProfileQuiz />
       <MetabolicSafetyEligibility />
       <FAQSection
         faqs={faqs}
         title="Preguntas frecuentes sobre el programa"
         subtitle="Respuestas claras sobre elegibilidad, terapias, seguridad y qué esperar del proceso."
-        variant="dark"
+        variant="light"
       />
+      <ServiceNavigator currentHref="/programa-metabolico" />
       <MetabolicLeadForm />
       <CTABanner
-        title="El primer paso es la evaluación médica"
-        subtitle="Sin evaluación no hay protocolo. Así confirmamos que lo que se discute sea apropiado para tu caso."
-        ctaText="Agendar evaluación por WhatsApp"
+        title="El primer paso es la evaluación"
+        subtitle="La evaluación ayuda a ordenar objetivos, seguridad y próximos pasos antes de iniciar."
+        ctaText="Coordinar evaluación"
         ctaMessage={CTA_MESSAGE}
         variant="dark"
       />

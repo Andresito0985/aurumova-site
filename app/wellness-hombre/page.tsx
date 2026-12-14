@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import WellnessHombrePage from "@/components/pages/WellnessHombrePage";
+import { defaultShareImages } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Wellness Hombre | Metabolismo y Vitalidad | Aurum Nova",
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 
   alternates: { canonical: "https://aurumnovawellnessclinic.com/wellness-hombre" },
   openGraph: {
+    images: defaultShareImages,
     title: "Wellness Hombre | Metabolismo y Vitalidad | Aurum Nova",
     description: "Programa médico de bienestar masculino en Arecibo, Puerto Rico. Grasa abdominal, energía, metabolismo, rendimiento y soporte capilar con seguimiento clínico.",
     url: "https://aurumnovawellnessclinic.com/wellness-hombre",

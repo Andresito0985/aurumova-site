@@ -8,6 +8,7 @@ import EvidenceSection from "@/components/metabolic-advanced/EvidenceSection";
 import ProcessTimeline from "@/components/metabolic-advanced/ProcessTimeline";
 import AdvancedMetabolicFinalCTA from "@/components/metabolic-advanced/AdvancedMetabolicFinalCTA";
 import FAQSection from "@/components/sections/FAQSection";
+import { defaultShareImages } from "@/lib/seo";
 import { advancedMetabolicFaqs } from "@/content/metabolic-advanced";
 import { siteConfig } from "@/content/site";
 
@@ -35,6 +36,7 @@ export const metadata: Metadata = {
     canonical: `${siteConfig.url}/evaluacion-metabolica-avanzada`,
   },
   openGraph: {
+    images: defaultShareImages,
     title:
       "Evaluación Metabólica Avanzada | Aurum Nova Wellness Clinic",
     description:

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import WellnessMujerPage from "@/components/pages/WellnessMujerPage";
+import { defaultShareImages } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Wellness Mujer | Salud Femenina Integral | Aurum Nova",
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 
   alternates: { canonical: "https://aurumnovawellnessclinic.com/wellness-mujer" },
   openGraph: {
+    images: defaultShareImages,
     title: "Wellness Mujer | Salud Femenina Integral | Aurum Nova",
     description: "Programa médico de bienestar femenino en Arecibo, Puerto Rico. Peso, energía, metabolismo, piel, cabello y salud hormonal con seguimiento clínico personalizado.",
     url: "https://aurumnovawellnessclinic.com/wellness-mujer",

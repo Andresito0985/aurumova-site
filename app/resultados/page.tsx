@@ -7,6 +7,7 @@ import BMICalculator from "@/components/calculators/BMICalculator";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import CTABanner from "@/components/ui/CTABanner";
 import MedicalDisclaimer from "@/components/ui/MedicalDisclaimer";
+import { defaultShareImages } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Resultados Medibles | Aurum Nova Wellness Clinic",
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 
   alternates: { canonical: "https://aurumnovawellnessclinic.com/resultados" },
   openGraph: {
+    images: defaultShareImages,
     title: "Resultados Medibles | Aurum Nova Wellness Clinic",
     description: "Cómo Aurum Nova mide el progreso clínico: peso, IMC, circunferencias, composición corporal, adherencia y seguimiento. Sin promesas vacías — métricas reales.",
     url: "https://aurumnovawellnessclinic.com/resultados",

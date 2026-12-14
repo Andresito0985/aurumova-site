@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SkinGlowPage from "@/components/pages/SkinGlowPage";
+import { defaultShareImages } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Skin Glow | Piel Saludable desde Adentro | Aurum Nova",
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 
   alternates: { canonical: "https://aurumnovawellnessclinic.com/skin-glow" },
   openGraph: {
+    images: defaultShareImages,
     title: "Skin Glow | Piel Saludable desde Adentro | Aurum Nova",
     description: "Protocolos de bienestar para la salud de tu piel en Arecibo, Puerto Rico. Hidratación profunda, nutrición específica y sueroterapia IV de soporte. Sin procedimientos estéticos.",
     url: "https://aurumnovawellnessclinic.com/skin-glow",

@@ -7,6 +7,7 @@ import {
   buildFaqPageSchema,
   hydrationFaqs,
 } from "@/content/calculator-faqs";
+import { defaultShareImages } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: {
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     "Estima un rango educativo de hidratación diaria según peso, actividad y sudoración. No sustituye evaluación clínica.",
   alternates: { canonical: "/calculadoras/hidratacion-electrolitos" },
   openGraph: {
+    images: defaultShareImages,
     title: "Calculadora de Hidratación y Electrolitos | Aurum Nova Wellness Clinic",
     description:
       "Estima un rango educativo de hidratación diaria según peso, actividad y sudoración. No sustituye evaluación clínica.",

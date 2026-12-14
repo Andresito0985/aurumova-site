@@ -7,6 +7,7 @@ import {
   buildFaqPageSchema,
   calorieDeficitFaqs,
 } from "@/content/calculator-faqs";
+import { defaultShareImages } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: {
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     "Estima calorías de mantenimiento y un déficit moderado de forma educativa usando peso, estatura, edad, sexo y actividad.",
   alternates: { canonical: "/calculadoras/deficit-calorico" },
   openGraph: {
+    images: defaultShareImages,
     title: "Calculadora de Déficit Calórico | Aurum Nova Wellness Clinic",
     description:
       "Estima calorías de mantenimiento y un déficit moderado de forma educativa usando peso, estatura, edad, sexo y actividad.",

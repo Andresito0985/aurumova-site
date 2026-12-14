@@ -8,7 +8,7 @@
 import OpenGraphImage from "./opengraph-image";
 
 export const alt =
-  "Aurum Nova Wellness Clinic — Premium Medical Wellness, Arecibo Puerto Rico";
+  "Aurum Nova Wellness Clinic - Seguimiento y optimización clínica en Arecibo";
 
 export const size = {
   width: 1200,

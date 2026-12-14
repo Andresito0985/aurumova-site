@@ -6,6 +6,7 @@ import CTABanner from "@/components/ui/CTABanner";
 import MedicalDisclaimer from "@/components/ui/MedicalDisclaimer";
 import HeadlineReveal from "@/components/motion/HeadlineReveal";
 import MagneticCTA from "@/components/motion/MagneticCTA";
+import { defaultShareImages } from "@/lib/seo";
 import { whatsappLink } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://aurumnovawellnessclinic.com/quiz-metabolico" },
   openGraph: {
+    images: defaultShareImages,
     title: "Quiz Metabólico | Aurum Nova Wellness Clinic",
     description:
       "Contesta preguntas simples sobre peso, apetito, hábitos, historial y objetivos. Resultado orientativo; no sustituye evaluación clínica.",

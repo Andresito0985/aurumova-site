@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { JsonLdScript } from "@/components/JsonLd";
 import CalculatorShell from "@/components/calculators/CalculatorShell";
 import BMICalculatorTool from "@/components/calculators/BMICalculatorTool";
+import { defaultShareImages } from "@/lib/seo";
 import { bmiFaqs, buildBreadcrumbSchema, buildFaqPageSchema } from "@/content/calculator-faqs";
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     "Calcula tu índice de masa corporal de forma orientativa y conoce qué puede significar para tu punto de partida metabólico.",
   alternates: { canonical: "/calculadoras/imc" },
   openGraph: {
+    images: defaultShareImages,
     title: "Calculadora de IMC | Aurum Nova Wellness Clinic",
     description:
       "Calcula tu índice de masa corporal de forma orientativa y conoce qué puede significar para tu punto de partida metabólico.",

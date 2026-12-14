@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SueroterapiaPage from "@/components/pages/SueroterapiaPage";
+import { defaultShareImages } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Sueroterapia NAD+ y Myers | Terapia IV | Aurum Nova",
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 
   alternates: { canonical: "https://aurumnovawellnessclinic.com/sueroterapia" },
   openGraph: {
+    images: defaultShareImages,
     title: "Sueroterapia NAD+ y Myers | Terapia IV | Aurum Nova",
     description: "Sueroterapia médica intravenosa en Arecibo, Puerto Rico. NAD+ y Cóctel de Myers administrados bajo supervisión médica. Requiere evaluación clínica previa.",
     url: "https://aurumnovawellnessclinic.com/sueroterapia",

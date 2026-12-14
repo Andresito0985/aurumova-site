@@ -55,42 +55,48 @@
 
 :root {
   /* Aurum Nova brand colors */
-  --gold: #C9A84C;
-  --gold-light: #E2C97E;
-  --gold-dark: #A8872E;
-  --cream: #FAF8F4;
-  --beige: #EDE8DC;
-  --graphite: #3D3D3D;
-  --graphite-light: #6B6B6B;
+  --gold: #B99B55;
+  --gold-light: #D8C78D;
+  --gold-dark: #8F7331;
+  --cream: #F7F5F0;
+  --beige: #E6E0D5;
+  --graphite: #171717;
+  --graphite-light: #68645D;
 
   /* Base tokens mapped to brand */
-  --background: #FFFFFF;
-  --foreground: #1A1A1A;
+  --background: #F7F5F0;
+  --foreground: #171717;
   --card: #FFFFFF;
-  --card-foreground: #1A1A1A;
+  --card-foreground: #171717;
   --popover: #FFFFFF;
-  --popover-foreground: #1A1A1A;
-  --primary: #1A1A1A;
+  --popover-foreground: #171717;
+  --primary: #171717;
   --primary-foreground: #FFFFFF;
-  --secondary: #FAF8F4;
-  --secondary-foreground: #1A1A1A;
-  --muted: #EDE8DC;
-  --muted-foreground: #6B6B6B;
-  --accent: #C9A84C;
-  --accent-foreground: #1A1A1A;
+  --secondary: #F7F5F0;
+  --secondary-foreground: #171717;
+  --muted: #E6E0D5;
+  --muted-foreground: #68645D;
+  --accent: #B99B55;
+  --accent-foreground: #171717;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #E8E4DA;
-  --input: #E8E4DA;
-  --ring: #C9A84C;
-  --radius: 0.75rem;
-  --sidebar: #FAF8F4;
-  --sidebar-foreground: #1A1A1A;
-  --sidebar-primary: #1A1A1A;
+  --border: #E6E0D5;
+  --input: #E6E0D5;
+  --ring: #B99B55;
+  --radius: 0.5rem;
+  --aurum-ink: #151714;
+  --aurum-moss: #354438;
+  --aurum-sage: #8FA493;
+  --aurum-champagne: #B99B55;
+  --aurum-pearl: #FBFAF7;
+  --aurum-mist: #EEF1EC;
+  --sidebar: #F7F5F0;
+  --sidebar-foreground: #171717;
+  --sidebar-primary: #171717;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #EDE8DC;
-  --sidebar-accent-foreground: #1A1A1A;
-  --sidebar-border: #E8E4DA;
-  --sidebar-ring: #C9A84C;
+  --sidebar-accent: #E6E0D5;
+  --sidebar-accent-foreground: #171717;
+  --sidebar-border: #E6E0D5;
+  --sidebar-ring: #B99B55;
 }
 
 @layer base {
@@ -100,6 +106,9 @@
   body {
     @apply overflow-x-hidden bg-background text-foreground antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(185, 155, 85, 0.07), transparent 30rem),
+      radial-gradient(circle at 88% 18%, rgba(143, 164, 147, 0.08), transparent 34rem);
   }
   html {
     @apply overflow-x-hidden font-sans;
@@ -110,7 +119,7 @@
     }
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply tracking-tight;
+    @apply tracking-normal;
   }
 }
 
@@ -127,12 +136,94 @@
   .bg-graphite { background-color: var(--graphite); }
 
   .section-padding {
-    @apply py-16 md:py-24 px-4 sm:px-6 lg:px-8;
+    @apply px-4 py-14 sm:px-6 md:py-20 lg:px-8;
   }
 
   .container-max {
-    @apply max-w-6xl mx-auto;
+    @apply max-w-7xl mx-auto;
   }
+
+  .aurum-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #6F581F;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .aurum-eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: #B99B55;
+  }
+
+  .aurum-surface {
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 30px 80px -56px rgba(21, 23, 20, 0.45);
+  }
+
+  .aurum-tech-grid {
+    background-image:
+      linear-gradient(rgba(53, 68, 56, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(53, 68, 56, 0.055) 1px, transparent 1px);
+    background-size: 32px 32px;
+    -webkit-mask-image: linear-gradient(to bottom, black, transparent 88%);
+    mask-image: linear-gradient(to bottom, black, transparent 88%);
+  }
+
+  .aurum-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  }
+
+  .aurum-button-primary {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background: #1B211D;
+    padding: 0.75rem 1.75rem;
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 16px 38px -20px rgba(21, 23, 20, 0.75);
+    transition: transform 300ms, background-color 300ms, box-shadow 300ms;
+  }
+
+  .aurum-button-primary:hover { transform: translateY(-2px); background: #354438; box-shadow: 0 22px 46px -20px rgba(21, 23, 20, 0.72); }
+  .aurum-button-primary:focus-visible { outline: 2px solid #B99B55; outline-offset: 3px; }
+
+  .aurum-button-secondary {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.76);
+    padding: 0.75rem 1.75rem;
+    color: #171717;
+    font-size: 0.875rem;
+    font-weight: 600;
+    backdrop-filter: blur(12px);
+    transition: transform 300ms, background-color 300ms, border-color 300ms;
+  }
+
+  .aurum-button-secondary:hover { transform: translateY(-2px); border-color: #B99B55; background: white; }
+  .aurum-button-secondary:focus-visible { outline: 2px solid #B99B55; outline-offset: 3px; }
+
+  .aurum-card-hover {
+    transition: transform 300ms, box-shadow 300ms, border-color 300ms;
+  }
+
+  .aurum-card-hover:hover { transform: translateY(-4px); border-color: rgba(185, 155, 85, 0.45); box-shadow: 0 34px 80px -52px rgba(21, 23, 20, 0.58); }
 
   /* Hide native scrollbar on horizontal scroll containers (e.g. mobile carousels). */
   .no-scrollbar {
@@ -144,13 +235,22 @@
   }
 
   .gold-gradient {
-    background: linear-gradient(135deg, #C9A84C 0%, #E2C97E 50%, #A8872E 100%);
+    background: linear-gradient(135deg, #B99B55 0%, #D8C78D 50%, #8F7331 100%);
   }
 
   .gold-text-gradient {
-    background: linear-gradient(135deg, #C9A84C 0%, #E2C97E 60%, #A8872E 100%);
+    background: linear-gradient(135deg, #B99B55 0%, #D8C78D 60%, #8F7331 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurum-card-hover,
+  .aurum-button-primary,
+  .aurum-button-secondary {
+    transform: none !important;
+    transition-duration: 0.01ms !important;
   }
 }
