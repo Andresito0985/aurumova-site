@@ -129,10 +129,11 @@ export default function Header() {
               onClick={closeMenu}
             >
               <Image
-                src="/brand/aurum-nova-logo-transparent-4096.png"
+                src="/brand/aurum-nova-monogram-512.png"
                 alt=""
-                width={34}
-                height={34}
+                width={32}
+                height={32}
+                priority
                 className="h-8 w-8 shrink-0 object-contain"
               />
               <span className="flex min-w-0 flex-col leading-none">

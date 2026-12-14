@@ -25,8 +25,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-[1.25fr_0.85fr_0.85fr_1.05fr]">
           <div>
             <Image
-              src="/brand/aurum-nova-logo-transparent-4096.png"
-              alt="Aurum Nova"
+              src="/brand/aurum-nova-monogram-512.png"
+              alt=""
               width={42}
               height={42}
               className="mb-3 h-10 w-10 object-contain"
