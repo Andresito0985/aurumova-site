@@ -2,22 +2,11 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { whatsappLink } from "@/content/site";
+import { formatCurrency, laserSingleSessions, whatsappLink } from "@/content/site";
 
-const zones = [
-  { name: "Bigote", price: "desde $20", popular: false },
-  { name: "Axilas", price: "desde $45", popular: true },
-  { name: "Brazos", price: "desde $60", popular: false },
-  { name: "Pecho", price: "desde $65", popular: false },
-  { name: "Bikini", price: "desde $60", popular: true },
-  { name: "Brazilian", price: "desde $85", popular: true },
-  { name: "Full Brazilian", price: "desde $85", popular: false },
-  { name: "Media pierna", price: "desde $85", popular: false },
-  { name: "Piernas completas", price: "desde $100", popular: false },
-  { name: "Espalda", price: "desde $100", popular: false },
-];
+const popularZones = new Set(["Axilas", "Brazilian"]);
 
-const CTA_MSG = "Hola, me interesa una evaluación para Láser Diodo High-Tech en Aurum Nova. Me gustaría conocer precios y opciones para mi zona de interés.";
+const CTA_MSG = "Hola, quiero coordinar una evaluación para Láser Diodo en Aurum Nova. Me gustaría conocer precios y opciones por zona.";
 
 export default function LaserZones() {
   return (
@@ -42,24 +31,26 @@ export default function LaserZones() {
 
         {/* Zone grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-6">
-          {zones.map((zone, i) => (
+          {laserSingleSessions.map((zone, i) => (
             <motion.div
-              key={zone.name}
+              key={zone.zone}
               initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.04 }}
               className={`relative bg-white border rounded-2xl p-4 text-center transition-all duration-300 hover:shadow-md hover:border-[#C9A84C]/30 ${
-                zone.popular ? "border-[#C9A84C]/30" : "border-[#E8E4DA]"
+                popularZones.has(zone.zone) ? "border-[#C9A84C]/30" : "border-[#E8E4DA]"
               }`}
             >
-              {zone.popular && (
+              {popularZones.has(zone.zone) && (
                 <span className="absolute -top-2 left-1/2 -translate-x-1/2 bg-[#C9A84C] text-[#1A1A1A] text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider whitespace-nowrap">
                   Popular
                 </span>
               )}
-              <p className="text-sm font-semibold text-[#1A1A1A] mt-1">{zone.name}</p>
-              <p className="text-base font-bold text-[#C9A84C] mt-1">{zone.price}</p>
+              <p className="text-sm font-semibold text-[#1A1A1A] mt-1">{zone.zone}</p>
+              <p className="text-base font-bold text-[#C9A84C] mt-1">
+                {formatCurrency(zone.price)}
+              </p>
               <p className="text-[10px] text-[#9A9A9A] mt-0.5">por sesión</p>
             </motion.div>
           ))}
@@ -82,7 +73,7 @@ export default function LaserZones() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-[#C9A84C] hover:bg-[#A8872E] text-[#1A1A1A] font-semibold px-6 py-3 rounded-full text-sm transition-all duration-200"
           >
-            Consultar mi zona por WhatsApp
+            Coordinar evaluación
             <ArrowRight className="w-4 h-4" />
           </a>
         </motion.div>

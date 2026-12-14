@@ -63,7 +63,7 @@ export default function MetabolicDashboardSection() {
           <p className="mx-auto max-w-xl text-base leading-relaxed text-[#6B6B6B]">
             Cada sesión actualizamos tus métricas. Tu equipo clínico y tú
             tienen visibilidad continua del proceso — no dependemos de cómo te
-            "sientes" ese día.
+            &quot;sientes&quot; ese día.
           </p>
 
           <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#C9A84C]/25 bg-[#C9A84C]/[0.08] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A8872E]">

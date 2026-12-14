@@ -1,8 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { type ReactNode, Children, isValidElement, cloneElement } from "react";
-import { DUR, EASE_OUT_EXPO, STAGGER } from "./easing";
+import { motion } from "framer-motion";
+import { type ReactNode, Children, isValidElement } from "react";
 
 type HeadlineRevealProps = {
   children: ReactNode;
@@ -31,14 +30,10 @@ type HeadlineRevealProps = {
  */
 export default function HeadlineReveal({
   children,
-  y = 24,
-  delay = 0.1,
   onMount = true,
   className,
   as = "h1",
 }: HeadlineRevealProps) {
-  const reduce = useReducedMotion();
-
   // Build word/segment array
   type Segment = { kind: "word"; text: string } | { kind: "node"; node: ReactNode };
   const segments: Segment[] = [];
@@ -69,16 +64,8 @@ export default function HeadlineReveal({
     }
   });
 
-  const item = reduce
-    ? { hidden: { opacity: 1, y: 0 }, show: { opacity: 1, y: 0 } }
-    : {
-        hidden: { opacity: 0, y },
-        show: { opacity: 1, y: 0, transition: { duration: DUR.slow, ease: EASE_OUT_EXPO } },
-      };
-
-  const container = reduce
-    ? { show: { transition: { staggerChildren: 0, delayChildren: 0 } } }
-    : { show: { transition: { staggerChildren: STAGGER.word, delayChildren: delay } } };
+  const item = { hidden: { opacity: 1, y: 0 }, show: { opacity: 1, y: 0 } };
+  const container = { show: { transition: { staggerChildren: 0, delayChildren: 0 } } };
 
   const MotionComp = motion[as] as typeof motion.h1;
 
@@ -101,7 +88,7 @@ export default function HeadlineReveal({
               <motion.span
                 key={i}
                 variants={item}
-                className="inline-block will-change-transform"
+                className="inline-block"
               >
                 {seg.text}
               </motion.span>
@@ -112,7 +99,7 @@ export default function HeadlineReveal({
             <motion.span
               key={i}
               variants={item}
-              className="inline-block will-change-transform"
+              className="inline-block"
             >
               {seg.node}
             </motion.span>

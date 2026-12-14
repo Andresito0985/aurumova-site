@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { MessageCircle, CalendarCheck } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
 import { getIntentForPath, getWhatsAppUrl } from "@/lib/whatsapp-intents";
-import { trackWhatsAppClick, trackEvent } from "@/lib/tracking";
+import { callLink } from "@/content/site";
+import { trackWhatsAppClick } from "@/lib/tracking";
 
 const HIDDEN_ROUTES = ["/agendar-evaluacion", "/contacto"];
 
@@ -49,16 +49,16 @@ export default function StickyMobileCTA() {
                 className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#C9A84C] hover:bg-[#A8872E] text-[#1A1A1A] font-semibold text-sm py-3 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1A1A] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
               >
                 <MessageCircle className="w-4 h-4" />
-                WhatsApp
+                Coordinar por WhatsApp
               </a>
-              <Link
-                href="/agendar-evaluacion"
-                onClick={() => trackEvent("ScheduleClicked", { source: "sticky_mobile" })}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#1A1A1A] hover:bg-[#000000] text-white font-semibold text-sm py-3 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1A1A] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+              <a
+                href={callLink()}
+                aria-label="Llamar a Aurum Nova"
+                data-tracking-source="sticky_mobile_call"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1A1A1A] text-white transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1A1A] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
               >
-                <CalendarCheck className="w-4 h-4" />
-                Agendar
-              </Link>
+                <Phone className="h-4 w-4" />
+              </a>
             </div>
           </div>
         </motion.div>

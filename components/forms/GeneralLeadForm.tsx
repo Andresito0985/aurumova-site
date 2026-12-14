@@ -1,75 +1,61 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, CheckCircle2, User, Phone, Mail, Clock, MapPin, Target } from "lucide-react";
-import { siteConfig } from "@/content/site";
-import { trackLeadSubmitted, trackWhatsAppClick } from "@/lib/tracking";
+import { useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, CheckCircle2, Clock, MessageCircle, User } from "lucide-react";
+import { whatsappLink } from "@/content/site";
+import {
+  trackFormStarted,
+  trackFormValidationError,
+  trackLeadSubmitted,
+  trackWhatsAppClick,
+} from "@/lib/tracking";
 
 const SERVICES = [
-  "Programa Metabólico Integral",
+  "Programa de Optimización Metabólica",
   "Láser Diodo",
-  "Sueroterapia NAD+ / Myers",
-  "Inyectables Metabólicos",
-  "Wellness Mujer",
-  "Wellness Hombre",
-  "Nutrición",
-  "Skin & Glow",
-  "Hair Support",
+  "Facial Profundo Personalizado",
   "No estoy seguro/a",
 ];
 
 const HORARIOS = [
-  "Mañana (8am–12pm)",
-  "Tarde (12pm–5pm)",
-  "Noche (5pm–8pm)",
-  "Cualquier horario",
+  "Mañana",
+  "Tarde",
+  "Cualquier horario disponible",
 ];
 
-const METAS = [
-  "Bajar de peso",
-  "Mejorar energía y bienestar",
-  "Reducción de vello",
-  "Terapia IV / nutrientes",
-  "Salud de piel o cabello",
-  "Equilibrio hormonal",
-  "Otro",
-];
-
-interface FormData {
+type FormData = {
   nombre: string;
-  telefono: string;
-  email: string;
   servicio: string;
   horario: string;
-  meta: string;
-  ciudad: string;
-  consent: boolean;
-}
-
-const EMPTY: FormData = {
-  nombre: "", telefono: "", email: "",
-  servicio: "", horario: "", meta: "",
-  ciudad: "", consent: false,
+  contactConsent: boolean;
+  policyAccepted: boolean;
 };
 
-function buildMsg(f: FormData): string {
-  return [
-    `Hola Aurum Nova, me interesa ${f.servicio || "conocer sus servicios"}.`,
-    "",
-    `Nombre: ${f.nombre}`,
-    f.telefono && `Teléfono: ${f.telefono}`,
-    f.email && `Email: ${f.email}`,
-    f.ciudad && `Área: ${f.ciudad}`,
-    f.meta && `Meta principal: ${f.meta}`,
-    f.horario && `Horario preferido: ${f.horario}`,
-    "",
-    "Entiendo que esto requiere evaluación individual.",
-  ].filter(Boolean).join("\n");
-}
+const EMPTY: FormData = {
+  nombre: "",
+  servicio: "",
+  horario: "",
+  contactConsent: false,
+  policyAccepted: false,
+};
 
 const inputCls = (err?: string) =>
-  `w-full text-sm bg-[#242424] border ${err ? "border-red-500" : "border-[#2D2D2D]"} rounded-xl px-4 py-2.5 text-white placeholder-[#4A4A4A] outline-none focus:border-[#C9A84C] transition-colors`;
+  `w-full rounded-xl border ${err ? "border-red-400" : "border-[#3D3D3D]"} bg-[#242424] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-[#6B6B6B] focus:border-[#C9A84C]`;
+
+function buildMessage(form: FormData) {
+  return [
+    "Hola, quiero coordinar una evaluación en Aurum Nova Wellness Clinic.",
+    form.nombre.trim() && `Mi nombre es ${form.nombre.trim()}.`,
+    form.servicio && `Servicio de interés: ${form.servicio}.`,
+    form.horario && `Horario preferido: ${form.horario}.`,
+    "Entiendo que se requiere evaluación individual antes de iniciar cualquier protocolo.",
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
 
 interface Props {
   preselectedService?: string;
@@ -79,9 +65,12 @@ interface Props {
 
 export default function GeneralLeadForm({
   preselectedService,
-  heading = "¿Listo para comenzar?",
-  subheading = "Comparte tu información y te contactamos para orientarte. Sin compromiso — la evaluación determina el plan correcto para ti.",
+  heading = "Coordina tu evaluación",
+  subheading = "Comparte datos básicos de contacto. Al enviar, se abrirá WhatsApp con un mensaje general que puedes revisar antes de enviarlo.",
 }: Props) {
+  const pathname = usePathname();
+  const started = useRef(false);
+  const formRef = useRef<HTMLFormElement>(null);
   const [form, setForm] = useState<FormData>({
     ...EMPTY,
     servicio: preselectedService ?? "",
@@ -89,250 +78,317 @@ export default function GeneralLeadForm({
   const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({});
   const [submitted, setSubmitted] = useState(false);
 
-  function set<K extends keyof FormData>(key: K, val: FormData[K]) {
-    setForm((p) => ({ ...p, [key]: val }));
-    setErrors((e) => ({ ...e, [key]: undefined }));
+  function set<K extends keyof FormData>(key: K, value: FormData[K]) {
+    setForm((prev) => ({ ...prev, [key]: value }));
+    setErrors((prev) => {
+      if (!prev[key]) return prev;
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
   }
 
   function validate() {
-    const e: Partial<Record<keyof FormData, string>> = {};
-    if (!form.nombre.trim()) e.nombre = "Requerido";
-    if (!form.telefono.trim()) e.telefono = "Requerido";
-    if (!form.consent) e.consent = "Debes aceptar para continuar";
-    return e;
+    const nextErrors: Partial<Record<keyof FormData, string>> = {};
+    if (!form.nombre.trim()) nextErrors.nombre = "Requerido";
+    if (!form.servicio) nextErrors.servicio = "Selecciona un servicio";
+    if (!form.horario) nextErrors.horario = "Selecciona un horario";
+    if (!form.contactConsent) {
+      nextErrors.contactConsent = "Debes autorizar el contacto para continuar";
+    }
+    if (!form.policyAccepted) {
+      nextErrors.policyAccepted = "Debes aceptar las políticas para continuar";
+    }
+    return nextErrors;
   }
 
-  function handleSubmit(ev: React.FormEvent) {
-    ev.preventDefault();
-    const errs = validate();
-    if (Object.keys(errs).length) { setErrors(errs); return; }
-    trackLeadSubmitted("general_lead_form");
+  function handleSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    const nextErrors = validate();
+    if (Object.keys(nextErrors).length) {
+      setErrors(nextErrors);
+      trackFormValidationError(
+        "general_lead_form",
+        pathname,
+        Object.keys(nextErrors).sort().join(",")
+      );
+      window.requestAnimationFrame(() => {
+        formRef.current
+          ?.querySelector<HTMLElement>('[aria-invalid="true"]')
+          ?.focus();
+      });
+      return;
+    }
+
+    trackLeadSubmitted("general_lead_form", pathname, form.servicio);
     trackWhatsAppClick("general_lead_form");
-    const msg = buildMsg(form);
-    window.open(
-      `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(msg)}`,
-      "_blank", "noopener,noreferrer",
-    );
+    window.open(whatsappLink(buildMessage(form)), "_blank", "noopener,noreferrer");
     setSubmitted(true);
   }
 
   return (
     <section className="section-padding bg-[#1A1A1A]" id="formulario-contacto">
       <div className="container-max">
-        <div className="max-w-xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-8"
-          >
-            <span className="inline-block text-xs font-semibold tracking-widest uppercase text-[#C9A84C] mb-3">
+        <div className="mx-auto max-w-xl">
+          <div className="mb-8 text-center">
+            <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-[#C9A84C]">
               Primer paso
             </span>
-            <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-3">{heading}</h2>
-            <p className="text-sm text-[#9A9A9A] leading-relaxed">{subheading}</p>
-          </motion.div>
+            <h2
+              id="lead-form-heading"
+              className="mb-3 text-2xl font-semibold text-white sm:text-3xl"
+            >
+              {heading}
+            </h2>
+            <p className="text-sm leading-relaxed text-[#BDB7AA]">{subheading}</p>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="bg-[#242424] border border-[#2D2D2D] rounded-2xl p-6 sm:p-8"
-          >
+          <div className="rounded-2xl border border-[#2D2D2D] bg-[#242424] p-6 shadow-sm sm:p-8">
             <AnimatePresence mode="wait">
               {submitted ? (
                 <motion.div
                   key="success"
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  role="status"
+                  aria-live="polite"
+                  initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="text-center py-8"
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  className="py-8 text-center"
                 >
-                  <CheckCircle2 className="w-12 h-12 text-[#C9A84C] mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold text-white mb-2">¡Mensaje enviado!</h3>
-                  <p className="text-sm text-[#9A9A9A] leading-relaxed">
-                    Tu solicitud fue enviada a WhatsApp. El equipo de Aurum Nova te contactará
-                    para coordinar tu próximo paso.
+                  <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-[#C9A84C]" />
+                  <h3 className="mb-2 text-lg font-semibold text-white">
+                    WhatsApp está listo
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#BDB7AA]">
+                    Revisa el mensaje antes de enviarlo. El equipo responderá
+                    para coordinar disponibilidad y próximos pasos.
                   </p>
                   <button
-                    onClick={() => { setSubmitted(false); setForm({ ...EMPTY, servicio: preselectedService ?? "" }); }}
-                    className="mt-5 text-xs text-[#C9A84C] hover:underline"
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setForm({ ...EMPTY, servicio: preselectedService ?? "" });
+                    }}
+                    className="mt-5 text-xs font-semibold text-[#C9A84C] transition-colors hover:text-[#E2C97E]"
                   >
-                    Enviar otra consulta
+                    Preparar otra solicitud
                   </button>
                 </motion.div>
               ) : (
                 <motion.form
+                  ref={formRef}
                   key="form"
-                  initial={{ opacity: 1 }}
                   onSubmit={handleSubmit}
+                  onFocusCapture={() => {
+                    if (started.current) return;
+                    started.current = true;
+                    trackFormStarted("general_lead_form", pathname);
+                  }}
                   noValidate
+                  aria-labelledby="lead-form-heading"
                   className="space-y-4"
                 >
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {/* Nombre */}
-                    <div>
-                      <label className="block text-xs font-semibold text-[#9A9A9A] mb-1.5">
-                        Nombre <span className="text-[#C9A84C]">*</span>
-                      </label>
-                      <div className="relative">
-                        <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#4A4A4A] pointer-events-none" />
-                        <input
-                          type="text"
-                          placeholder="Tu nombre"
-                          value={form.nombre}
-                          onChange={(e) => set("nombre", e.target.value)}
-                          className={`${inputCls(errors.nombre)} pl-9`}
-                        />
-                      </div>
-                      {errors.nombre && <p className="text-[10px] text-red-400 mt-1">{errors.nombre}</p>}
+                  {Object.values(errors).some(Boolean) && (
+                    <div
+                      role="alert"
+                      className="rounded-xl border border-red-400/60 bg-red-950/30 px-4 py-3 text-sm text-red-100"
+                    >
+                      Revisa los campos señalados antes de continuar.
                     </div>
-
-                    {/* Teléfono */}
-                    <div>
-                      <label className="block text-xs font-semibold text-[#9A9A9A] mb-1.5">
-                        Teléfono / WhatsApp <span className="text-[#C9A84C]">*</span>
-                      </label>
-                      <div className="relative">
-                        <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#4A4A4A] pointer-events-none" />
-                        <input
-                          type="tel"
-                          placeholder="787-000-0000"
-                          value={form.telefono}
-                          onChange={(e) => set("telefono", e.target.value)}
-                          className={`${inputCls(errors.telefono)} pl-9`}
-                        />
-                      </div>
-                      {errors.telefono && <p className="text-[10px] text-red-400 mt-1">{errors.telefono}</p>}
+                  )}
+                  <div>
+                    <label
+                      htmlFor="lead-name"
+                      className="mb-1.5 block text-xs font-semibold text-[#D8D2C5]"
+                    >
+                      Nombre <span className="text-[#C9A84C]">*</span>
+                    </label>
+                    <div className="relative">
+                      <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9A9A9A]" />
+                      <input
+                        id="lead-name"
+                        name="nombre"
+                        type="text"
+                        required
+                        autoComplete="name"
+                        value={form.nombre}
+                        aria-invalid={Boolean(errors.nombre)}
+                        aria-describedby={errors.nombre ? "lead-name-error" : undefined}
+                        onChange={(event) => set("nombre", event.target.value)}
+                        className={`${inputCls(errors.nombre)} pl-9`}
+                        placeholder="Tu nombre"
+                      />
                     </div>
-
-                    {/* Email */}
-                    <div>
-                      <label className="block text-xs font-semibold text-[#9A9A9A] mb-1.5">
-                        Email <span className="text-[#4A4A4A] font-normal">(opcional)</span>
-                      </label>
-                      <div className="relative">
-                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#4A4A4A] pointer-events-none" />
-                        <input
-                          type="email"
-                          placeholder="tu@email.com"
-                          value={form.email}
-                          onChange={(e) => set("email", e.target.value)}
-                          className={`${inputCls()} pl-9`}
-                        />
-                      </div>
-                    </div>
-
-                    {/* Ciudad */}
-                    <div>
-                      <label className="block text-xs font-semibold text-[#9A9A9A] mb-1.5">
-                        Ciudad / Área <span className="text-[#4A4A4A] font-normal">(opcional)</span>
-                      </label>
-                      <div className="relative">
-                        <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#4A4A4A] pointer-events-none" />
-                        <input
-                          type="text"
-                          placeholder="ej. Arecibo, Bayamón"
-                          value={form.ciudad}
-                          onChange={(e) => set("ciudad", e.target.value)}
-                          className={`${inputCls()} pl-9`}
-                        />
-                      </div>
-                    </div>
+                    {errors.nombre && (
+                      <p id="lead-name-error" className="mt-1 text-[11px] text-red-300">
+                        {errors.nombre}
+                      </p>
+                    )}
                   </div>
 
-                  {/* Servicio */}
                   <div>
-                    <label className="block text-xs font-semibold text-[#9A9A9A] mb-1.5">
-                      Servicio de interés
+                    <label
+                      htmlFor="lead-service"
+                      className="mb-1.5 block text-xs font-semibold text-[#D8D2C5]"
+                    >
+                      Servicio general de interés <span className="text-[#C9A84C]">*</span>
                     </label>
                     <select
+                      id="lead-service"
+                      name="servicio"
+                      required
                       value={form.servicio}
-                      onChange={(e) => set("servicio", e.target.value)}
-                      className={`${inputCls()} appearance-none`}
+                      aria-invalid={Boolean(errors.servicio)}
+                      aria-describedby={errors.servicio ? "lead-service-error" : undefined}
+                      onChange={(event) => set("servicio", event.target.value)}
+                      className={`${inputCls(errors.servicio)} appearance-none`}
                     >
-                      <option value="">Seleccionar servicio</option>
-                      {SERVICES.map((s) => (
-                        <option key={s} value={s}>{s}</option>
+                      <option value="">Selecciona un servicio</option>
+                      {SERVICES.map((service) => (
+                        <option key={service} value={service}>
+                          {service}
+                        </option>
                       ))}
                     </select>
+                    {errors.servicio && (
+                      <p id="lead-service-error" className="mt-1 text-[11px] text-red-300">
+                        {errors.servicio}
+                      </p>
+                    )}
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {/* Meta */}
-                    <div>
-                      <label className="block text-xs font-semibold text-[#9A9A9A] mb-1.5">
-                        Meta principal
-                      </label>
-                      <div className="relative">
-                        <Target className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#4A4A4A] pointer-events-none" />
-                        <select
-                          value={form.meta}
-                          onChange={(e) => set("meta", e.target.value)}
-                          className={`${inputCls()} pl-9 appearance-none`}
-                        >
-                          <option value="">Seleccionar</option>
-                          {METAS.map((m) => (
-                            <option key={m} value={m}>{m}</option>
-                          ))}
-                        </select>
-                      </div>
-                    </div>
-
-                    {/* Horario */}
-                    <div>
-                      <label className="block text-xs font-semibold text-[#9A9A9A] mb-1.5">
-                        Horario preferido
-                      </label>
-                      <div className="relative">
-                        <Clock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#4A4A4A] pointer-events-none" />
-                        <select
-                          value={form.horario}
-                          onChange={(e) => set("horario", e.target.value)}
-                          className={`${inputCls()} pl-9 appearance-none`}
-                        >
-                          <option value="">Seleccionar</option>
-                          {HORARIOS.map((h) => (
-                            <option key={h} value={h}>{h}</option>
-                          ))}
-                        </select>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Consent */}
                   <div>
-                    <label className="flex items-start gap-3 cursor-pointer">
+                    <label
+                      htmlFor="lead-time"
+                      className="mb-1.5 block text-xs font-semibold text-[#D8D2C5]"
+                    >
+                      Horario preferido <span className="text-[#C9A84C]">*</span>
+                    </label>
+                    <div className="relative">
+                      <Clock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9A9A9A]" />
+                      <select
+                        id="lead-time"
+                        name="horario"
+                        required
+                        value={form.horario}
+                        aria-invalid={Boolean(errors.horario)}
+                        aria-describedby={errors.horario ? "lead-time-error" : undefined}
+                        onChange={(event) => set("horario", event.target.value)}
+                        className={`${inputCls(errors.horario)} appearance-none pl-9`}
+                      >
+                        <option value="">Selecciona un horario</option>
+                        {HORARIOS.map((horario) => (
+                          <option key={horario} value={horario}>
+                            {horario}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    {errors.horario && (
+                      <p id="lead-time-error" className="mt-1 text-[11px] text-red-300">
+                        {errors.horario}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label className="flex cursor-pointer items-start gap-3">
                       <input
+                        id="lead-contact-consent"
+                        name="contactConsent"
                         type="checkbox"
-                        checked={form.consent}
-                        onChange={(e) => set("consent", e.target.checked)}
-                        className="mt-0.5 w-4 h-4 accent-[#C9A84C] shrink-0"
+                        required
+                        checked={form.contactConsent}
+                        aria-invalid={Boolean(errors.contactConsent)}
+                        aria-describedby={
+                          errors.contactConsent ? "lead-contact-consent-error" : undefined
+                        }
+                        onChange={(event) => set("contactConsent", event.target.checked)}
+                        className="mt-1 h-4 w-4 shrink-0 accent-[#C9A84C]"
                       />
-                      <span className={`text-xs leading-relaxed ${errors.consent ? "text-red-400" : "text-[#6B6B6B]"}`}>
-                        Autorizo a Aurum Nova Wellness Clinic a contactarme por llamada, mensaje de texto
-                        o WhatsApp sobre mi solicitud. Entiendo que este formulario no sustituye una
-                        evaluación médica. <span className="text-[#C9A84C]">*</span>
+                      <span
+                        className={`text-xs leading-relaxed ${
+                          errors.contactConsent ? "text-red-300" : "text-[#BDB7AA]"
+                        }`}
+                      >
+                        Autorizo a Aurum Nova Wellness Clinic a contactarme por
+                        llamada, mensaje de texto o WhatsApp sobre mi solicitud.
+                        Entiendo que esto no sustituye una evaluación profesional.{" "}
+                        <span className="text-[#C9A84C]">*</span>
                       </span>
                     </label>
-                    {errors.consent && <p className="text-[10px] text-red-400 mt-1 ml-7">{errors.consent}</p>}
+                    {errors.contactConsent && (
+                      <p
+                        id="lead-contact-consent-error"
+                        className="ml-7 mt-1 text-[11px] text-red-300"
+                      >
+                        {errors.contactConsent}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label className="flex cursor-pointer items-start gap-3">
+                      <input
+                        id="lead-policy-accepted"
+                        name="policyAccepted"
+                        type="checkbox"
+                        required
+                        checked={form.policyAccepted}
+                        aria-invalid={Boolean(errors.policyAccepted)}
+                        aria-describedby={
+                          errors.policyAccepted ? "lead-policy-accepted-error" : undefined
+                        }
+                        onChange={(event) => set("policyAccepted", event.target.checked)}
+                        className="mt-1 h-4 w-4 shrink-0 accent-[#C9A84C]"
+                      />
+                      <span
+                        className={`text-xs leading-relaxed ${
+                          errors.policyAccepted ? "text-red-300" : "text-[#BDB7AA]"
+                        }`}
+                      >
+                        Acepto que el depósito de $25 se acredita al servicio;
+                        los cambios requieren 24 horas de aviso; las
+                        cancelaciones tardías y ausencias conllevan la pérdida
+                        del depósito; y una tardanza mayor de 15 minutos puede
+                        requerir reducir o reprogramar la cita. He leído los{" "}
+                        <Link
+                          href="/terminos"
+                          target="_blank"
+                          className="font-semibold text-[#C9A84C] underline underline-offset-2 hover:text-[#E2C97E]"
+                        >
+                          términos completos
+                        </Link>
+                        . <span className="text-[#C9A84C]">*</span>
+                      </span>
+                    </label>
+                    {errors.policyAccepted && (
+                      <p
+                        id="lead-policy-accepted-error"
+                        className="ml-7 mt-1 text-[11px] text-red-300"
+                      >
+                        {errors.policyAccepted}
+                      </p>
+                    )}
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full flex items-center justify-center gap-2 bg-[#C9A84C] hover:bg-[#A8872E] text-[#1A1A1A] font-semibold py-3.5 rounded-full text-sm transition-all duration-200 mt-1"
+                    className="mt-1 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#C9A84C] px-6 py-3 text-sm font-semibold text-[#1A1A1A] transition-colors hover:bg-[#A8872E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A84C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#242424]"
                   >
-                    Contactar por WhatsApp
-                    <ArrowRight className="w-4 h-4" />
+                    <MessageCircle className="h-4 w-4" />
+                    Coordinar evaluación
+                    <ArrowRight className="h-4 w-4" />
                   </button>
 
-                  <p className="text-[10px] text-[#4A4A4A] text-center leading-relaxed">
-                    Tu información se envía directamente a WhatsApp. No almacenamos datos en servidores.
-                    Campos con <span className="text-[#C9A84C]">*</span> son requeridos.
+                  <p className="text-center text-[10px] leading-relaxed text-[#9A9A9A]">
+                    Se abrirá WhatsApp. No incluyas diagnósticos, medicamentos ni
+                    información clínica sensible en el mensaje inicial.
                   </p>
                 </motion.form>
               )}
             </AnimatePresence>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

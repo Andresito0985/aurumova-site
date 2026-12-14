@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { whatsappLink } from "@/content/site";
@@ -22,35 +21,29 @@ interface CTABannerProps {
 
 export default function CTABanner({
   title = "¿Listo para dar el primer paso?",
-  subtitle = "Agenda tu evaluación médica inicial y descubre qué programa es el adecuado para ti.",
-  ctaText = "Agendar por WhatsApp",
-  ctaMessage = "Hola, quisiera agendar mi evaluación médica en Aurum Nova Wellness Clinic.",
+  subtitle = "Coordina una evaluación para revisar disponibilidad, objetivos y próximos pasos.",
+  ctaText = "Coordinar evaluación",
+  ctaMessage = "Hola, quiero coordinar una evaluación en Aurum Nova Wellness Clinic.",
   ctaHref,
   variant = "gold",
   secondaryHref,
   secondaryText,
   trackingSource = "cta_banner",
-  disclaimerText = "Requiere evaluación médica individual. No todos los pacientes califican.",
+  disclaimerText = "Requiere evaluación individual. No todos los pacientes califican para todos los servicios.",
 }: CTABannerProps) {
   const isDark = variant === "dark";
   const isGold = variant === "gold";
-  const reduce = useReducedMotion();
-
   return (
     <section
-      className={`py-16 px-4 sm:px-6 lg:px-8 ${
-        isDark ? "bg-[#1A1A1A]" : isGold ? "bg-[#C9A84C]" : "bg-[#FAF8F4]"
+      className={`relative overflow-hidden px-4 py-16 sm:px-6 md:py-20 lg:px-8 ${
+        isDark ? "bg-[#1A1E1B]" : isGold ? "bg-[#E8E1CF]" : "bg-[#F8F7F3]"
       }`}
     >
-      <div className="max-w-3xl mx-auto text-center">
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={reduce ? { duration: 0 } : undefined}
-        >
+      <div className="aurum-tech-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
+      <div className="relative mx-auto max-w-3xl text-center">
+        <div>
           <h2
-            className={`text-2xl sm:text-3xl font-semibold mb-3 ${
+            className={`mb-4 font-serif text-3xl font-medium tracking-[-0.025em] sm:text-4xl ${
               isDark ? "text-white" : isGold ? "text-[#1A1A1A]" : "text-[#1A1A1A]"
             }`}
           >
@@ -123,7 +116,7 @@ export default function CTABanner({
           >
             {disclaimerText}
           </p>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

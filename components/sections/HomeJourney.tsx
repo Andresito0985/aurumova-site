@@ -1,32 +1,36 @@
 "use client";
 
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ClipboardList, MessageCircle, Stethoscope, ArrowRight } from "lucide-react";
+import { ClipboardList, LineChart, MessageCircle, Stethoscope } from "lucide-react";
 
 const steps = [
   {
     number: "01",
-    icon: ClipboardList,
-    title: "Completa tu quiz metabólico",
+    icon: MessageCircle,
+    title: "Coordinas tu evaluación",
     description:
-      "Contesta unas preguntas orientativas sobre peso, hábitos, historial y objetivos. Toma 2–3 minutos.",
-    cta: { label: "Hacer quiz", href: "/quiz-metabolico" },
+      "Escribes por WhatsApp o llamas a la clínica para consultar disponibilidad y el servicio de interés.",
   },
   {
     number: "02",
-    icon: MessageCircle,
-    title: "Recibe orientación inicial",
+    icon: ClipboardList,
+    title: "Revisamos tus objetivos y elegibilidad",
     description:
-      "Revisa tu resultado orientativo y, si lo deseas, el equipo te orienta sobre el próximo paso por WhatsApp.",
+      "El equipo identifica tu punto de partida, revisa criterios básicos de seguridad y orienta el próximo paso.",
   },
   {
     number: "03",
     icon: Stethoscope,
-    title: "Coordina tu evaluación clínica",
+    title: "Recibes orientación y un plan individualizado",
     description:
-      "Si aplica, agendamos evaluación con el proveedor. La candidatura final se confirma según historial y criterio clínico.",
-    cta: { label: "Ver programa", href: "/programa-metabolico" },
+      "La recomendación se ajusta a tu caso y a la evaluación correspondiente; no todos los pacientes califican.",
+  },
+  {
+    number: "04",
+    icon: LineChart,
+    title: "Acompañamos y medimos tu progreso",
+    description:
+      "El seguimiento documenta respuesta, tolerancia y avances para ajustar el proceso cuando sea necesario.",
   },
 ];
 
@@ -36,19 +40,19 @@ export default function HomeJourney() {
     <section className="section-padding bg-white">
       <div className="container-max">
         <div className="max-w-3xl mb-12">
-          <span className="inline-block text-xs font-semibold tracking-widest uppercase text-[#C9A84C] mb-3">
+          <span className="inline-block text-xs font-semibold tracking-widest uppercase text-[#7A5A12] mb-3">
             Cómo funciona
           </span>
           <h2 className="text-3xl sm:text-4xl font-semibold text-[#1A1A1A] leading-tight mb-4">
-            Tres pasos para empezar con claridad
+            Cuatro pasos para comenzar con claridad
           </h2>
           <p className="text-base text-[#6B6B6B] leading-relaxed">
-            En Aurum Nova el proceso no comienza con un producto, sino con entender tu
-            punto de partida. El quiz orienta, la evaluación clínica decide.
+            En Aurum Nova el proceso no comienza con un producto, sino con
+            entender tu punto de partida, tu elegibilidad y tus expectativas.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-4">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {steps.map((step, i) => {
             const Icon = step.icon;
             return (
@@ -64,7 +68,7 @@ export default function HomeJourney() {
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white border border-[#E8E4DA]">
                     <Icon className="h-5 w-5 text-[#C9A84C]" />
                   </div>
-                  <span className="text-xs font-bold tracking-widest text-[#C9A84C]">
+                  <span className="text-xs font-bold tracking-widest text-[#7A5A12]">
                     {step.number}
                   </span>
                 </div>
@@ -74,23 +78,14 @@ export default function HomeJourney() {
                 <p className="text-sm text-[#6B6B6B] leading-relaxed flex-1">
                   {step.description}
                 </p>
-                {step.cta && (
-                  <Link
-                    href={step.cta.href}
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#C9A84C] hover:text-[#A8872E] transition-colors"
-                  >
-                    {step.cta.label}
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                )}
               </motion.div>
             );
           })}
         </div>
 
-        <p className="mt-8 text-xs text-[#9A9A9A] max-w-2xl">
-          El quiz es orientativo y no diagnostica, prescribe ni determina candidatura
-          médica. La elegibilidad final se confirma únicamente mediante evaluación clínica.
+        <p className="mt-8 text-xs text-[#5F5F5F] max-w-2xl">
+          La orientación inicial no diagnostica, prescribe ni garantiza
+          elegibilidad. Cada plan depende de la evaluación correspondiente.
         </p>
       </div>
     </section>

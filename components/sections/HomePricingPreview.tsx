@@ -1,9 +1,7 @@
 // HomePricingPreview
 // ---------------------------------------------------------------------------
-// Pricing preview (#precios). Surfaces "desde" anchors for the program
-// ($350/mes opening price — regular $400 — for the initial package; mirrors
-// content/metabolic-protocols.ts) and láser ($20/zona) plus an
-// evaluation-based card for aesthetics & complementary therapies.
+// Pricing preview (#precios). Surfaces "desde" anchors from content/site.ts
+// plus evaluation-based copy for aesthetics and complementary therapies.
 //
 // Compliance: every price is framed as "desde / según evaluación" and carries
 // the existing variability disclaimers. No guaranteed outcomes, no final
@@ -11,15 +9,12 @@
 
 import Link from "next/link";
 import { Check, ArrowRight, MessageCircle } from "lucide-react";
-import { whatsappLink } from "@/content/site";
+import { getServicePriceLine, siteConfig, whatsappLink } from "@/content/site";
 
 type Plan = {
   eyebrow: string;
   name: string;
-  /** Small leading label before the price (e.g. "Desde", "Planes desde"). Omit for none. */
-  priceLabel?: string;
-  from: string;
-  period: string;
+  price: string;
   description: string;
   includes: string[];
   href: string;
@@ -27,13 +22,16 @@ type Plan = {
   featured?: boolean;
 };
 
+const servicePrice = (href: string) => {
+  const service = siteConfig.activeServices.find((item) => item.href === href);
+  return service ? getServicePriceLine(service) : "";
+};
+
 const plans: Plan[] = [
   {
     eyebrow: "Programa metabólico",
     name: "Membresía mensual",
-    priceLabel: "Planes desde",
-    from: "$350",
-    period: "/ mes",
+    price: servicePrice("/programa-metabolico"),
     description:
       "Dosis inicial, evaluación, labs y enzima lipotrópica, con seguimiento clínico. Precio de apertura por nuestra reubicación a un nuevo espacio privado.",
     includes: [
@@ -49,9 +47,7 @@ const plans: Plan[] = [
   {
     eyebrow: "Láser diodo",
     name: "Precio por zona",
-    priceLabel: "Desde",
-    from: "$20",
-    period: "/ zona",
+    price: servicePrice("/laser-diodo"),
     description:
       "El precio varía según la zona, el número de sesiones recomendadas y el paquete seleccionado.",
     includes: [
@@ -64,20 +60,19 @@ const plans: Plan[] = [
       "Hola, me interesa el láser diodo de Aurum Nova. Quisiera orientación sobre zonas, paquetes y la evaluación inicial.",
   },
   {
-    eyebrow: "Estética & terapias",
-    name: "Según evaluación",
-    from: "Plan",
-    period: "personalizado",
+    eyebrow: "Estética clínica",
+    name: "Facial profundo",
+    price: servicePrice("/estetica-faciales"),
     description:
-      "Estética clínica, faciales y terapias complementarias. El plan y la inversión se definen en tu evaluación inicial.",
+      "Precio inicial de facial profundo personalizado. El protocolo final depende del tipo de piel, sensibilidad y evaluación.",
     includes: [
       "Evaluación y orientación profesional",
-      "Protocolo según tu tipo de piel u objetivo",
-      "Servicios disponibles cuando aplica",
+      "Limpieza profunda personalizada",
+      "Cuidado posterior según protocolo",
     ],
-    href: "/servicios",
+    href: "/estetica-faciales",
     whatsapp:
-      "Hola, me interesa orientación sobre estética clínica y terapias complementarias en Aurum Nova, y cómo definir mi plan en la evaluación.",
+      "Hola, me interesa orientación sobre estética clínica y faciales en Aurum Nova. Quisiera consultar disponibilidad.",
   },
 ];
 
@@ -86,15 +81,15 @@ export default function HomePricingPreview() {
     <section id="precios" className="section-padding scroll-mt-24 bg-white">
       <div className="container-max">
         <div className="mx-auto mb-12 max-w-2xl text-center sm:mb-14">
-          <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-[#C9A84C]">
+          <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-[#7A5A12]">
             Precios
           </span>
-          <h2 className="mb-4 text-3xl font-semibold leading-[1.05] tracking-[-0.02em] text-[#1A1A1A] sm:text-4xl lg:text-5xl">
-            Precios claros, <span className="text-[#A8872E]">sin sorpresas</span>
+          <h2 className="mb-4 text-3xl font-semibold leading-[1.05] tracking-normal text-[#1A1A1A] sm:text-4xl lg:text-5xl">
+          Precios iniciales, <span className="text-[#A8872E]">con evaluación</span>
           </h2>
           <p className="text-base leading-relaxed text-[#6B6B6B] sm:text-lg">
-            Cifras de referencia para orientarte. El precio final depende del
-            protocolo aprobado en tu evaluación. Los resultados pueden variar.
+            Cifras de referencia confirmadas para orientar tu primera decisión.
+            El protocolo final y la inversión dependen de la evaluación correspondiente.
           </p>
         </div>
 
@@ -102,14 +97,14 @@ export default function HomePricingPreview() {
           {plans.map((plan) => (
             <article
               key={plan.name}
-              className={`flex h-full flex-col rounded-3xl border p-6 sm:p-7 ${
+              className={`flex h-full flex-col rounded-2xl border p-6 sm:p-7 ${
                 plan.featured
                   ? "border-[#C9A84C]/55 bg-[#FAF8F4] shadow-[0_24px_60px_-30px_rgba(201,168,76,0.4)] lg:scale-[1.015]"
                   : "border-[#E8E4DA] bg-white shadow-[0_16px_40px_-32px_rgba(0,0,0,0.25)]"
               }`}
             >
               <div className="mb-5 flex items-center justify-between">
-                <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#A8872E]">
+                <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#7A5A12]">
                   {plan.eyebrow}
                 </p>
                 {plan.featured && (
@@ -120,17 +115,9 @@ export default function HomePricingPreview() {
               </div>
 
               <h3 className="text-lg font-semibold text-[#1A1A1A]">{plan.name}</h3>
-              <div className="mt-3 flex items-baseline gap-1.5">
-                {plan.priceLabel && (
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-[#9A9A9A]">
-                    {plan.priceLabel}
-                  </span>
-                )}
+              <div className="mt-3 flex items-baseline">
                 <span className="text-3xl font-bold tracking-tight text-[#1A1A1A]">
-                  {plan.from}
-                </span>
-                <span className="text-sm font-medium text-[#6B6B6B]">
-                  {plan.period}
+                  {plan.price}
                 </span>
               </div>
 
@@ -162,11 +149,11 @@ export default function HomePricingPreview() {
                   }`}
                 >
                   <MessageCircle className="h-4 w-4" />
-                  Consultar por WhatsApp
+                  Agendar evaluación por WhatsApp
                 </a>
                 <Link
                   href={plan.href}
-                  className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-[#A8872E] transition-colors hover:text-[#C9A84C]"
+                  className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-[#7A5A12] transition-colors hover:text-[#5E4410]"
                 >
                   Ver detalles
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -176,11 +163,11 @@ export default function HomePricingPreview() {
           ))}
         </div>
 
-        <p className="mx-auto mt-10 max-w-2xl text-center text-xs leading-relaxed text-[#9A9A9A]">
-          Los precios son orientativos y pueden variar según el protocolo
-          específico aprobado. Todos los programas requieren evaluación médica
-          individual; no todos los pacientes califican. La evaluación inicial de
-          láser es sin costo.
+        <p className="mx-auto mt-10 max-w-2xl text-center text-xs leading-relaxed text-[#5F5F5F]">
+          Los precios son puntos de partida y pueden variar según el protocolo
+          aprobado. El Programa Metabólico requiere evaluación individual. En
+          láser y faciales, la recomendación final depende de zona, piel,
+          sensibilidad y objetivos. Los resultados pueden variar.
         </p>
       </div>
     </section>

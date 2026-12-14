@@ -24,7 +24,6 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import {
-  Activity,
   Settings2,
   ShieldCheck,
   Snowflake,

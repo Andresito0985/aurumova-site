@@ -7,6 +7,17 @@
 // and the 4-block "what we look for / who / why / what it's not" pattern is
 // rebalanced into a cleaner editorial layout.
 //
+// FUTURE WIRING — official visual assets
+// ---------------------------------------------------------------------------
+// A real CGM-on-arm photograph can later sit beside or below the graph as a
+// secondary visual. Candidate registry entry:
+//   officialVisualAssets.services.programaMetabolico.cgm
+// Important compliance note attached to that slot: never imply this image
+// represents CGM diagnosing diabetes — keep the "patrones de glucosa · en
+// pacientes seleccionados" framing.
+// Registry: content/official-visual-assets.ts
+// Folder:   /public/images/official/services/programa-metabolico/
+//
 // Compliance posture:
 //   - "Puede ayudar a pacientes seleccionados visualizar patrones"
 //   - "Según evaluación clínica"

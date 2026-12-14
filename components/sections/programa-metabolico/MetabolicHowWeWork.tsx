@@ -6,7 +6,7 @@
 // sections (MetabolicWhatIs, MetabolicWho, MetabolicIncludes) into a single
 // "Cómo trabajamos" surface.
 //
-// Four scenes — Evaluamos · Personalizamos · Medimos · Ajustamos — laid out
+// Four scenes — Evaluamos · Personalizamos · Acompañamos · Medimos — laid out
 // without bordered cards. Each scene is a clean editorial block with a
 // large gold step number, a short title, and a 2-sentence paragraph.
 //
@@ -29,22 +29,22 @@ const scenes: Scene[] = [
   {
     num: "01",
     title: "Evaluamos",
-    body: "Historia clínica, examen físico, revisión de medicamentos y panel metabólico cuando aplica. Ningún protocolo comienza sin evaluación médica previa.",
+    body: "Revisamos objetivo, historial relevante, medicamentos actuales, hábitos y criterios básicos de seguridad. Ningún proceso comienza sin evaluación profesional.",
   },
   {
     num: "02",
     title: "Personalizamos",
-    body: "El médico diseña tu protocolo individual según historial, laboratorios, metas, tolerancia y elegibilidad. Sin paquetes genéricos — cada plan responde a tu perfil.",
+    body: "La orientación se ajusta a tu perfil, metas, tolerancia y elegibilidad. Sin paquetes genéricos; cada plan responde a tu punto de partida.",
   },
   {
     num: "03",
-    title: "Medimos",
-    body: "Cada sesión actualiza tus métricas: peso, IMC, perímetro de cintura, adherencia, tolerancia y respuesta clínica. El progreso se documenta, no se asume.",
+    title: "Acompañamos",
+    body: "El seguimiento mantiene educación, comunicación y próximos pasos responsables. Un proceso útil debe poder evolucionar contigo.",
   },
   {
     num: "04",
-    title: "Ajustamos",
-    body: "Revisión mensual del protocolo y comunicación entre citas cuando aplica. Un programa que no evoluciona contigo no es personalizado.",
+    title: "Medimos",
+    body: "El seguimiento puede documentar métricas, adherencia, tolerancia y cambios observables. El progreso se conversa y se revisa, no se asume.",
   },
 ];
 
@@ -52,7 +52,7 @@ export default function MetabolicHowWeWork() {
   const reduce = useReducedMotion();
 
   return (
-    <section className="section-padding bg-white">
+    <section id="como-trabajamos" className="section-padding scroll-mt-24 bg-white">
       <div className="container-max">
         <div className="mb-12 sm:mb-16 max-w-2xl">
           <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-[#C9A84C]">
@@ -62,15 +62,15 @@ export default function MetabolicHowWeWork() {
             as="h2"
             onMount={false}
             delay={0.05}
-            className="mb-5 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.02em] leading-[1.05] text-[#1A1A1A]"
+            className="mb-5 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-normal leading-[1.05] text-[#1A1A1A]"
           >
             Evaluar antes de{" "}
             <span className="text-[#A8872E]">recomendar</span>
           </HeadlineReveal>
           <p className="text-base sm:text-lg leading-relaxed text-[#6B6B6B]">
             El programa no es un plan de dieta ni un régimen de ejercicio. Es
-            un protocolo médico supervisado que se construye sobre evaluación,
-            personalización, métricas y ajustes — en ese orden.
+            un proceso de seguimiento que se construye sobre evaluación,
+            personalización, acompañamiento y métricas, en ese orden.
           </p>
         </div>
 
@@ -111,9 +111,9 @@ export default function MetabolicHowWeWork() {
         </div>
 
         <p className="mt-12 max-w-2xl text-xs leading-relaxed text-[#9A9A9A]">
-          Cada elemento del programa requiere evaluación médica previa. La
-          elegibilidad, las intervenciones específicas y la duración del
-          protocolo son determinadas individualmente por el médico tratante.
+          La evaluación no confirma elegibilidad ni resultados por sí sola. El
+          contenido final del proceso depende de tu perfil, seguridad y
+          próximos pasos responsables.
         </p>
       </div>
     </section>

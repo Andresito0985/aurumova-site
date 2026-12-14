@@ -36,7 +36,7 @@ export default function HomeLocationSection() {
           )}
 
           <div>
-            <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-[#C9A84C]">
+            <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-[#7A5A12]">
               Encuéntranos
             </span>
             <h2 className="mb-4 text-3xl font-semibold leading-[1.05] tracking-[-0.02em] text-[#1A1A1A] sm:text-4xl">

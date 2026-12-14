@@ -3,7 +3,7 @@
 // ProductHeroBlock
 // ---------------------------------------------------------------------------
 // Reusable hero section for premium service pages. Renders the section
-// chrome (background, breadcrumb spacing, padding, gold radial accents),
+// chrome (background, breadcrumb spacing, padding, restrained gold accents),
 // a single editorial headline, an optional subhead, up to two CTAs, and
 // an optional visual slot rendered to the right on desktop.
 //
@@ -54,9 +54,8 @@ export interface ProductHeroBlockProps {
   /** Secondary CTA (outline / transparent). */
   secondaryCta?: ProductHeroCta;
   /**
-   * Optional ReactNode rendered to the right on desktop. Typically a
-   * <DeviceDashboardMockup /> or an editorial image. Hidden on mobile to
-   * keep the hero light.
+   * Optional ReactNode rendered beside the content. Typically an official
+   * editorial media slot or a restrained product visual.
    */
   visual?: ReactNode;
   /**
@@ -105,9 +104,7 @@ export default function ProductHeroBlock({
   const reduce = useReducedMotion();
   const dark = variant === "dark";
 
-  const sectionBg = dark
-    ? "bg-[#1A1A1A]"
-    : "bg-gradient-to-br from-white via-[#FAF8F4] to-[#EDE8DC]";
+  const sectionBg = dark ? "bg-[#1A1A1A]" : "bg-[#F7F5F0]";
 
   const eyebrowColor = dark ? "text-[#C9A84C]" : "text-[#C9A84C]";
   const eyebrowChipBg = dark
@@ -126,32 +123,8 @@ export default function ProductHeroBlock({
 
   return (
     <section
-      className={`relative ${sectionBg} flex flex-col justify-center overflow-hidden pt-24 pb-14 lg:pb-20 px-4 sm:px-6 lg:px-8 min-h-[72vh] lg:min-h-[88vh]`}
+      className={`relative ${sectionBg} flex flex-col justify-center overflow-hidden pt-24 pb-14 lg:pb-20 px-4 sm:px-6 lg:px-8 min-h-[68vh] lg:min-h-[74vh]`}
     >
-      {/* Background — subtle clinical dotted grid + gold radial accents */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 ${
-          dark ? "opacity-[0.035]" : "opacity-[0.04]"
-        }`}
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 1px 1px, #C9A84C 1px, transparent 0)",
-          backgroundSize: "32px 32px",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute top-0 right-0 h-[640px] w-[640px] rounded-full blur-[120px] ${
-          dark ? "bg-[#C9A84C]/[0.05]" : "bg-[#C9A84C]/[0.10]"
-        }`}
-      />
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute bottom-0 left-0 h-[420px] w-[420px] rounded-full blur-[110px] ${
-          dark ? "bg-[#C9A84C]/[0.04]" : "bg-[#C9A84C]/[0.06]"
-        }`}
-      />
       <div
         aria-hidden="true"
         className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C9A84C]/35 to-transparent"
@@ -160,9 +133,9 @@ export default function ProductHeroBlock({
       <div className="container-max relative">
         {topSlot && (
           <motion.div
-            initial={reduce ? false : { opacity: 0, y: -8 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={reduce ? { duration: 0 } : { duration: 0.4 }}
+            transition={{ duration: reduce ? 0 : 0.2 }}
             className="mb-8"
           >
             {topSlot}
@@ -177,9 +150,9 @@ export default function ProductHeroBlock({
           {/* Content column */}
           <div className="max-w-2xl">
             <motion.div
-              initial={reduce ? false : { opacity: 0, y: 12 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={reduce ? { duration: 0 } : { duration: DUR.base }}
+              transition={{ duration: reduce ? 0 : 0.2 }}
               className={`mb-6 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 ${eyebrowChipBg}`}
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#C9A84C]" />
@@ -192,8 +165,8 @@ export default function ProductHeroBlock({
 
             <HeadlineReveal
               as="h1"
-              delay={0.15}
-              className={`mb-5 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.025em] leading-[1.02] ${headlineColor}`}
+              delay={0}
+              className={`mb-5 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-normal leading-[1.02] ${headlineColor}`}
             >
               {highlight ? (
                 <>
@@ -206,13 +179,9 @@ export default function ProductHeroBlock({
             </HeadlineReveal>
 
             <motion.p
-              initial={reduce ? false : { opacity: 0, y: 12 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={
-                reduce
-                  ? { duration: 0 }
-                  : { duration: DUR.slow, delay: 0.45, ease: EASE_OUT_EXPO }
-              }
+              transition={{ duration: reduce ? 0 : 0.2 }}
               className={`mb-6 max-w-2xl text-base sm:text-lg leading-relaxed ${subheadColor}`}
             >
               {subhead}
@@ -220,13 +189,9 @@ export default function ProductHeroBlock({
 
             {supportingText && (
               <motion.p
-                initial={reduce ? false : { opacity: 0, y: 12 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
-                transition={
-                  reduce
-                    ? { duration: 0 }
-                    : { duration: DUR.slow, delay: 0.55, ease: EASE_OUT_EXPO }
-                }
+                transition={{ duration: reduce ? 0 : 0.2 }}
                 className={`mb-8 max-w-2xl text-sm sm:text-base leading-relaxed ${supportingColor}`}
               >
                 {supportingText}
@@ -235,11 +200,9 @@ export default function ProductHeroBlock({
 
             {(primaryCta || secondaryCta) && (
               <motion.div
-                initial={reduce ? false : { opacity: 0, y: 12 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
-                transition={
-                  reduce ? { duration: 0 } : { duration: DUR.base, delay: 0.65 }
-                }
+                transition={{ duration: reduce ? 0 : 0.2 }}
                 className="mb-10 flex flex-col gap-3 sm:flex-row"
               >
                 {primaryCta && (
@@ -276,11 +239,9 @@ export default function ProductHeroBlock({
 
             {footnote && (
               <motion.p
-                initial={reduce ? false : { opacity: 0 }}
+                initial={false}
                 animate={{ opacity: 1 }}
-                transition={
-                  reduce ? { duration: 0 } : { duration: DUR.base, delay: 0.8 }
-                }
+                transition={{ duration: reduce ? 0 : 0.2 }}
                 className={`max-w-xl text-xs leading-relaxed ${footnoteColor}`}
               >
                 {footnote}
@@ -288,17 +249,17 @@ export default function ProductHeroBlock({
             )}
           </div>
 
-          {/* Visual column — desktop only to keep mobile hero light */}
+          {/* Visual column */}
           {visual && (
             <motion.div
-              initial={reduce ? false : { opacity: 0, scale: 0.96 }}
+              initial={false}
               animate={{ opacity: 1, scale: 1 }}
               transition={
                 reduce
                   ? { duration: 0 }
-                  : { duration: DUR.slow, delay: 0.35, ease: EASE_OUT_EXPO }
+                  : { duration: DUR.base, ease: EASE_OUT_EXPO }
               }
-              className="relative hidden lg:block"
+              className="relative"
             >
               {visual}
             </motion.div>
